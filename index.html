@@ -1,1975 +1,265 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nguyên Lý Kế Toán Cơ Bản | VAS 01 & Thông tư 200</title>
-  <!-- Google Fonts: Be Vietnam Pro & Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Be Vietnam Pro"', 'Inter', 'sans-serif'],
-            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
-          },
-          colors: {
-            brand: {
-              50: '#EFF6FF',
-              100: '#DBEAFE',
-              500: '#3B82F6',
-              600: '#2563EB',
-              700: '#1D4ED8',
-              800: '#1E40AF',
-              900: '#1E3A8A',
-            },
-            emeraldCustom: {
-              50: '#F0FDFA',
-              100: '#CCFBF1',
-              600: '#0D9488',
-              700: '#0F766E',
-            }
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    body {
-      background-color: #F8FAFC;
-      color: #1E293B;
-      font-family: 'Be Vietnam Pro', 'Inter', sans-serif;
-    }
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #F1F5F9;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #CBD5E1;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94A3B8;
-    }
-    /* T-Account Styling */
-    .t-account-top {
-      border-bottom: 2px solid #1E293B;
-    }
-    .t-account-divider {
-      border-right: 2px solid #1E293B;
-    }
-    .fade-in {
-      animation: fadeIn 0.25s ease-in-out;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kế toán cơ bản cho người mới bắt đầu</title>
+<style>
+:root{color-scheme:light;--bg:#f7f9fc;--card:#fff;--ink:#1e293b;--mute:#64748b;--line:#e2e8f0;--pri:#2563eb;--pri-s:#e8f0fe;--ok:#16a34a;--ok-s:#e7f7ec;--bad:#dc2626;--bad-s:#fdecec;--warn:#fff7e0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:72px;height:100%}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header.hero{background:linear-gradient(135deg,#dbeafe,#f0f9ff);padding:48px 20px 40px;text-align:center;border-bottom:1px solid var(--line)}
+header.hero h1{margin:0 0 8px;font-size:clamp(26px,5vw,40px);line-height:1.25}
+header.hero p{margin:0 auto;max-width:620px;color:var(--mute)}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px 14px;justify-content:center}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:6px 14px;border-radius:99px;font-size:15px}
+nav a:hover{background:var(--pri-s);color:var(--pri)}
+main{max-width:860px;margin:0 auto;padding:24px 16px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin:20px 0;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+h2{margin:0 0 12px;font-size:24px}
+h2 .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pri);color:#fff;font-size:17px;margin-right:10px;vertical-align:2px}
+h3{margin:22px 0 8px;font-size:19px}
+p{margin:8px 0}
+.box{border-radius:12px;padding:14px 16px;margin:14px 0}
+.tip{background:var(--pri-s);border-left:4px solid var(--pri)}
+.ex{background:var(--warn);border-left:4px solid #f59e0b}
+.eq{text-align:center;font-size:clamp(17px,3.6vw,24px);font-weight:700;background:var(--pri-s);color:var(--pri);padding:16px 10px;border-radius:12px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.item b{display:block;color:var(--pri)}
+.item small{color:var(--mute);display:block;line-height:1.5;margin-top:4px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:16px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:var(--pri-s)}
+td.r,th.r{text-align:right}
+.t{display:grid;grid-template-columns:1fr 1fr;max-width:340px;margin:10px auto;text-align:center;border-top:3px solid var(--ink)}
+.t div{padding:8px;font-weight:600}
+.t div:first-child{border-right:3px solid var(--ink)}
+.t small{display:block;font-weight:400;color:var(--mute)}
+details{border:1px solid var(--line);border-radius:12px;margin:12px 0;background:#fff}
+details>summary{cursor:pointer;padding:12px 16px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details>summary::after{content:"Xem lời giải ▾";color:var(--pri);font-weight:500;font-size:14px;white-space:nowrap}
+details[open]>summary::after{content:"Ẩn lời giải ▴"}
+details>.sol{padding:2px 16px 14px;border-top:1px dashed var(--line);background:var(--ok-s);border-radius:0 0 12px 12px}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.q button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;border:1px solid var(--line);background:#fff;border-radius:10px;font:inherit;cursor:pointer}
+.q button:hover:not(:disabled){border-color:var(--pri);background:var(--pri-s)}
+.q button.ok{background:var(--ok-s);border-color:var(--ok)}
+.q button.no{background:var(--bad-s);border-color:var(--bad)}
+.q .fb{display:none;margin-top:6px;font-size:15px;color:var(--mute)}
+#score{font-weight:700;color:var(--pri)}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:10px;padding:10px 18px;font:inherit;cursor:pointer}
+code{background:#eef2f7;padding:1px 6px;border-radius:6px;font-size:.92em}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px 30px}
+@media(max-width:560px){body{font-size:16px}section{padding:18px 14px}}
+</style>
 </head>
-<body class="min-h-screen flex flex-col lg:flex-row antialiased selection:bg-brand-100 selection:text-brand-900">
-
-  <!-- Mobile Header -->
-  <header class="lg:hidden sticky top-0 z-30 bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between shadow-sm">
-    <div class="flex items-center gap-2.5">
-      <div class="w-9 h-9 rounded-xl bg-brand-800 text-white flex items-center justify-center font-bold text-lg shadow-sm">
-        KT
-      </div>
-      <div>
-        <h1 class="font-bold text-slate-900 text-base leading-tight">Nguyên Lý Kế Toán</h1>
-        <p class="text-xs text-slate-500">VAS 01 & Thông tư 200</p>
-      </div>
-    </div>
-    <button id="mobile-menu-btn" aria-label="Mở menu" class="p-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-      </svg>
-    </button>
-  </header>
-
-  <!-- Sidebar Overlay on Mobile -->
-  <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/40 z-30 hidden lg:hidden backdrop-blur-xs"></div>
-
-  <!-- Left Sidebar Navigation -->
-  <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 bg-white border-r border-slate-200 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
-    <div>
-      <!-- Brand Logo -->
-      <div class="p-5 border-b border-slate-100 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-800 to-brand-600 text-white flex items-center justify-center font-bold text-lg shadow-md">
-            ∑
-          </div>
-          <div>
-            <span class="font-bold text-slate-900 text-base block leading-tight">Nhập Môn Kế Toán</span>
-            <span class="text-xs text-slate-500 font-medium">Chuẩn VAS 01 & TT 200</span>
-          </div>
-        </div>
-        <button id="close-sidebar-btn" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-          </svg>
-        </button>
-      </div>
-
-      <!-- Progress Bar Widget -->
-      <div class="px-5 py-4 bg-slate-50/80 border-b border-slate-100">
-        <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-1.5">
-          <span>Tiến độ hoàn thành</span>
-          <span id="progress-text" class="text-brand-700">1/5 Chương (20%)</span>
-        </div>
-        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
-          <div id="progress-bar" class="h-full bg-emeraldCustom-600 rounded-full transition-all duration-300" style="width: 20%"></div>
-        </div>
-      </div>
-
-      <!-- Navigation Links -->
-      <nav class="p-3 space-y-1.5 overflow-y-auto max-h-[calc(100vh-220px)]" id="nav-list">
-        <button data-tab="tab-1" class="nav-item w-full flex items-start gap-3 p-3 rounded-xl text-left transition bg-brand-50 text-brand-800 font-semibold border border-brand-200/70">
-          <span class="w-6 h-6 rounded-lg bg-brand-700 text-white text-xs flex items-center justify-center shrink-0 mt-0.5 font-bold">1</span>
-          <div>
-            <div class="text-sm leading-snug">Tổng quan & Nguyên tắc</div>
-            <div class="text-[11px] font-normal text-slate-500 mt-0.5">Bản chất, KTTC vs KTQT, VAS 01</div>
-          </div>
-        </button>
-
-        <button data-tab="tab-2" class="nav-item w-full flex items-start gap-3 p-3 rounded-xl text-left transition text-slate-600 hover:bg-slate-100 font-medium">
-          <span class="w-6 h-6 rounded-lg bg-slate-200 text-slate-700 text-xs flex items-center justify-center shrink-0 mt-0.5 font-bold">2</span>
-          <div>
-            <div class="text-sm leading-snug">Đối tượng & Cân bằng KT</div>
-            <div class="text-[11px] font-normal text-slate-500 mt-0.5">5 yếu tố & Mô phỏng Công ty ANAM</div>
-          </div>
-        </button>
-
-        <button data-tab="tab-3" class="nav-item w-full flex items-start gap-3 p-3 rounded-xl text-left transition text-slate-600 hover:bg-slate-100 font-medium">
-          <span class="w-6 h-6 rounded-lg bg-slate-200 text-slate-700 text-xs flex items-center justify-center shrink-0 mt-0.5 font-bold">3</span>
-          <div>
-            <div class="text-sm leading-snug">Tài khoản & Ghi kép</div>
-            <div class="text-[11px] font-normal text-slate-500 mt-0.5">Sơ đồ chữ T & Phòng tập định khoản</div>
-          </div>
-        </button>
-
-        <button data-tab="tab-4" class="nav-item w-full flex items-start gap-3 p-3 rounded-xl text-left transition text-slate-600 hover:bg-slate-100 font-medium">
-          <span class="w-6 h-6 rounded-lg bg-slate-200 text-slate-700 text-xs flex items-center justify-center shrink-0 mt-0.5 font-bold">4</span>
-          <div>
-            <div class="text-sm leading-snug">Đo lường & Cuối kỳ</div>
-            <div class="text-[11px] font-normal text-slate-500 mt-0.5">Giá gốc, Sổ sách, BCTC rút gọn</div>
-          </div>
-        </button>
-
-        <button data-tab="tab-5" class="nav-item w-full flex items-start gap-3 p-3 rounded-xl text-left transition text-slate-600 hover:bg-slate-100 font-medium">
-          <span class="w-6 h-6 rounded-lg bg-emeraldCustom-100 text-emeraldCustom-700 text-xs flex items-center justify-center shrink-0 mt-0.5 font-bold">5</span>
-          <div>
-            <div class="text-sm leading-snug">Bài tập & Trắc nghiệm</div>
-            <div class="text-[11px] font-normal text-slate-500 mt-0.5">10 câu trắc nghiệm & 6 bài tự luận</div>
-          </div>
-        </button>
-      </nav>
-    </div>
-
-    <!-- Footer Note -->
-    <div class="p-4 border-t border-slate-100 text-xs text-slate-400">
-      <p class="font-medium text-slate-500">Tài liệu tham khảo chuẩn:</p>
-      <p class="mt-0.5">Giáo trình Nguyên lý Kế toán (ĐH Kinh tế - ĐH Đà Nẵng) & TT 200/2014/TT-BTC.</p>
-    </div>
-  </aside>
-
-  <!-- Main Content Area -->
-  <main class="flex-1 min-w-0 px-4 py-6 sm:px-8 lg:px-10 lg:py-8 max-w-6xl mx-auto w-full">
-
-    <!-- ===================================================================== -->
-    <!-- TAB 1: TỔNG QUAN & NGUYÊN TẮC KẾ TOÁN (CHƯƠNG 1)                      -->
-    <!-- ===================================================================== -->
-    <section id="tab-1" class="tab-content fade-in space-y-8">
-      <!-- Header Banner -->
-      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold mb-3">
-          <span>Chương 1</span>
-          <span>•</span>
-          <span>Nền tảng lý thuyết</span>
-        </div>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Tổng quan & Các nguyên tắc kế toán cơ bản</h2>
-        <p class="text-slate-600 mt-2 leading-relaxed">
-          Kế toán được xem là <strong>"ngôn ngữ của kinh doanh"</strong> — một hệ thống thu thập, xử lý và truyền đạt thông tin tài chính hữu ích giúp các nhà quản lý, nhà đầu tư và chủ nợ đưa ra quyết định kinh tế sáng suốt.
-        </p>
-
-        <!-- 3-Step Accounting Process -->
-        <div class="mt-6 pt-6 border-t border-slate-100">
-          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">Quy trình kế toán 3 giai đoạn</h3>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 relative">
-              <div class="flex items-center gap-2.5 mb-2">
-                <span class="w-7 h-7 rounded-lg bg-brand-700 text-white font-bold text-sm flex items-center justify-center">1</span>
-                <h4 class="font-bold text-slate-900">Thu thập thông tin</h4>
-              </div>
-              <p class="text-sm text-slate-600">Nhận diện các nghiệp vụ kinh tế phát sinh hàng ngày và sao chụp bằng chứng trên <strong>Chứng từ kế toán</strong> (Phiếu thu, chi, hóa đơn...).</p>
-            </div>
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 relative">
-              <div class="flex items-center gap-2.5 mb-2">
-                <span class="w-7 h-7 rounded-lg bg-brand-700 text-white font-bold text-sm flex items-center justify-center">2</span>
-                <h4 class="font-bold text-slate-900">Ghi nhận (Xử lý)</h4>
-              </div>
-              <p class="text-sm text-slate-600">Đo lường bằng <strong>thước đo tiền tệ</strong>, phân loại và hệ thống hóa theo trình tự thời gian và đối tượng trên các <strong>Sổ kế toán</strong>.</p>
-            </div>
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 relative">
-              <div class="flex items-center gap-2.5 mb-2">
-                <span class="w-7 h-7 rounded-lg bg-emeraldCustom-600 text-white font-bold text-sm flex items-center justify-center">3</span>
-                <h4 class="font-bold text-slate-900">Cung cấp thông tin</h4>
-              </div>
-              <p class="text-sm text-slate-600">Tổng hợp số liệu để lập và công bố các <strong>Báo cáo kế toán</strong> (Báo cáo tài chính hoặc Báo cáo quản trị) cho người sử dụng.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Comparison Table: Financial vs Managerial Accounting -->
-      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">
-        <h3 class="text-xl font-bold text-slate-900 mb-2">Phân biệt Kế toán Tài chính & Kế toán Quản trị</h3>
-        <p class="text-sm text-slate-600 mb-5">Dựa trên đối tượng sử dụng thông tin (bên ngoài vs bên trong doanh nghiệp), kế toán được chia thành 2 phân hệ chính:</p>
-        <div class="overflow-x-auto rounded-xl border border-slate-200">
-          <table class="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr class="bg-slate-100 text-slate-800 border-b border-slate-200">
-                <th class="p-3.5 font-bold w-1/4">Tiêu chí so sánh</th>
-                <th class="p-3.5 font-bold w-3/8 text-brand-800">Kế toán Tài chính (KTTC)</th>
-                <th class="p-3.5 font-bold w-3/8 text-emeraldCustom-700">Kế toán Quản trị (KTQT)</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-200">
-              <tr class="hover:bg-slate-50/60">
-                <td class="p-3.5 font-semibold text-slate-700">Đối tượng sử dụng</td>
-                <td class="p-3.5 text-slate-600">Chủ yếu là <strong>bên ngoài</strong> đơn vị (Nhà đầu tư, Ngân hàng/Chủ nợ, Cơ quan Thuế) và nhà quản lý.</td>
-                <td class="p-3.5 text-slate-600">Chỉ phục vụ <strong>bên trong</strong> đơn vị (Giám đốc điều hành, Trưởng phòng ban, quản lý các cấp).</td>
-              </tr>
-              <tr class="hover:bg-slate-50/60">
-                <td class="p-3.5 font-semibold text-slate-700">Đặc điểm thông tin</td>
-                <td class="p-3.5 text-slate-600">Mang tính lịch sử (quá khứ), khách quan, có thể kiểm chứng bằng chứng từ gốc.</td>
-                <td class="p-3.5 text-slate-600">Hướng tới tương lai (dự toán, dự báo), linh hoạt, gồm cả thông tin tài chính & phi tài chính.</td>
-              </tr>
-              <tr class="hover:bg-slate-50/60">
-                <td class="p-3.5 font-semibold text-slate-700">Tính pháp lý</td>
-                <td class="p-3.5 text-slate-600"><strong>Bắt buộc</strong> tuân thủ Luật Kế toán, Chuẩn mực VAS và Chế độ kế toán (TT 200).</td>
-                <td class="p-3.5 text-slate-600">Không bắt buộc theo chuẩn mực nhà nước; thiết kế theo nhu cầu quản trị nội bộ.</td>
-              </tr>
-              <tr class="hover:bg-slate-50/60">
-                <td class="p-3.5 font-semibold text-slate-700">Sản phẩm đầu ra</td>
-                <td class="p-3.5 text-slate-600">Hệ thống <strong>Báo cáo tài chính</strong> (Bảng CĐKT, Báo cáo KQHĐKD, Lưu chuyển tiền tệ, Thuyết minh) lập định kỳ (quý/năm).</td>
-                <td class="p-3.5 text-slate-600">Các <strong>Báo cáo nội bộ</strong> (báo cáo giá thành, dự toán ngân sách, phân tích hòa vốn...) lập bất cứ khi nào cần.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- 6 Qualitative Requirements (VAS 01) -->
-      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">
-        <h3 class="text-xl font-bold text-slate-900 mb-2">6 Yêu cầu cơ bản đối với thông tin kế toán (VAS 01)</h3>
-        <p class="text-sm text-slate-600 mb-5">Để thông tin kế toán hữu ích cho việc ra quyết định, báo cáo tài chính phải đáp ứng đồng thời 6 yêu cầu sau:</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
-            <span class="text-xs font-bold text-brand-700 bg-brand-100 px-2.5 py-0.5 rounded-md">1. Trung thực</span>
-            <p class="text-sm text-slate-600 mt-2">Ghi chép và báo cáo đúng bản chất hiện tượng kinh tế trên cơ sở bằng chứng đầy đủ, không sai sót.</p>
-          </div>
-          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
-            <span class="text-xs font-bold text-brand-700 bg-brand-100 px-2.5 py-0.5 rounded-md">2. Khách quan</span>
-            <p class="text-sm text-slate-600 mt-2">Đúng với thực tế, không xuyên tạc, không bóp méo hay thiên vị vì lợi ích của bất kỳ bên nào.</p>
-          </div>
-          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
-            <span class="text-xs font-bold text-brand-700 bg-brand-100 px-2.5 py-0.5 rounded-md">3. Đầy đủ</span>
-            <p class="text-sm text-slate-600 mt-2">Mọi nghiệp vụ phát sinh liên quan đến kỳ kế toán phải được ghi nhận toàn bộ, không bỏ sót.</p>
-          </div>
-          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
-            <span class="text-xs font-bold text-emeraldCustom-700 bg-emeraldCustom-100 px-2.5 py-0.5 rounded-md">4. Kịp thời</span>
-            <p class="text-sm text-slate-600 mt-2">Ghi chép và báo cáo đúng thời hạn quy định để người dùng có thông tin ra quyết định đúng lúc.</p>
-          </div>
-          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
-            <span class="text-xs font-bold text-emeraldCustom-700 bg-emeraldCustom-100 px-2.5 py-0.5 rounded-md">5. Dễ hiểu</span>
-            <p class="text-sm text-slate-600 mt-2">Trình bày rõ ràng, mạch lạc đối với người đọc có kiến thức trung bình về kinh doanh và kế toán.</p>
-          </div>
-          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
-            <span class="text-xs font-bold text-emeraldCustom-700 bg-emeraldCustom-100 px-2.5 py-0.5 rounded-md">6. Có thể so sánh</span>
-            <p class="text-sm text-slate-600 mt-2">Tính toán và trình bày nhất quán giữa các kỳ trong một doanh nghiệp và giữa các doanh nghiệp với nhau.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Fundamental Accounting Principles (VAS 01) with Interactive Filter & Real Examples -->
-      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-          <div>
-            <h3 class="text-xl font-bold text-slate-900">Các nguyên tắc kế toán cơ bản (VAS 01)</h3>
-            <p class="text-sm text-slate-600 mt-1">Bấm vào từng nguyên tắc để xem giải thích dễ hiểu và ví dụ thực tế minh họa.</p>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="principles-grid">
-          <!-- Populated by JS -->
-        </div>
-      </div>
-
-      <div class="flex justify-end">
-        <button onclick="switchTab('tab-2')" class="px-5 py-3 rounded-xl bg-brand-700 text-white font-semibold text-sm hover:bg-brand-800 transition flex items-center gap-2 shadow-sm">
-          <span>Tiếp tục Chương 2: Đối tượng & Cân bằng kế toán</span>
-          <span>→</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- TAB 2: ĐỐI TƯỢNG & PHƯƠNG TRÌNH KẾ TOÁN (CHƯƠNG 2)                    -->
-    <!-- ===================================================================== -->
-    <section id="tab-2" class="tab-content hidden fade-in space-y-8">
-      <!-- Intro -->
-      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold mb-3">
-          <span>Chương 2</span>
-          <span>•</span>
-          <span>Phương trình nền tảng</span>
-        </div>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">5 Yếu tố của Đối tượng kế toán & Cân bằng kế toán</h2>
-        <p class="text-slate-600 mt-2 leading-relaxed">
-          Kế toán nghiên cứu tài sản của doanh nghiệp dưới hai mặt: <strong>bản thân tài sản đang có</strong> và <strong>nguồn hình thành nên tài sản đó (Nguồn vốn)</strong>, đồng thời theo dõi sự vận động tạo ra doanh thu, chi phí và lợi nhuận.
-        </p>
-
-        <!-- 5 Elements Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
-          <!-- 1. Tài sản -->
-          <div class="p-5 rounded-xl bg-blue-50/60 border border-blue-200/80">
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="font-bold text-brand-900 text-base">1. Tài sản (Assets)</h3>
-              <span class="text-xs font-bold px-2 py-0.5 rounded bg-brand-100 text-brand-800">Loại 1 & 2</span>
-            </div>
-            <p class="text-xs text-slate-600 leading-relaxed mb-3">
-              Nguồn lực do đơn vị <strong>kiểm soát</strong>, chắc chắn mang lại <strong>lợi ích kinh tế trong tương lai</strong> và xác định được giá trị đáng tin cậy.
-            </p>
-            <ul class="text-xs text-slate-700 space-y-1.5 border-t border-blue-200/60 pt-2.5">
-              <li>• <strong>Tài sản ngắn hạn (&le; 12 tháng):</strong> Tiền mặt, TGNH, Phải thu KH, Hàng tồn kho, Chi phí trả trước ngắn hạn.</li>
-              <li>• <strong>Tài sản dài hạn (&gt; 12 tháng):</strong> TSCĐ hữu hình/vô hình (đủ 2 điều kiện: <strong>giá trị &ge; 30 triệu đ</strong> và <strong>thời gian sử dụng &gt; 1 năm</strong>).</li>
-            </ul>
-          </div>
-
-          <!-- 2. Nợ phải trả -->
-          <div class="p-5 rounded-xl bg-amber-50/60 border border-amber-200/80">
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="font-bold text-amber-900 text-base">2. Nợ phải trả (Liabilities)</h3>
-              <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">Loại 3</span>
-            </div>
-            <p class="text-xs text-slate-600 leading-relaxed mb-3">
-              <strong>Nghĩa vụ hiện tại</strong> phát sinh từ các giao dịch đã qua mà đơn vị chắc chắn phải dùng nguồn lực của mình để thanh toán.
-            </p>
-            <ul class="text-xs text-slate-700 space-y-1.5 border-t border-amber-200/60 pt-2.5">
-              <li>• <strong>Nợ ngắn hạn (&le; 12 tháng):</strong> Phải trả người bán, Vay ngắn hạn, Phải trả người lao động, Thuế phải nộp, Người mua trả tiền trước.</li>
-              <li>• <strong>Nợ dài hạn (&gt; 12 tháng):</strong> Vay dài hạn ngân hàng, Trái phiếu phát hành dài hạn.</li>
-            </ul>
-          </div>
-
-          <!-- 3. Vốn chủ sở hữu -->
-          <div class="p-5 rounded-xl bg-emerald-50/60 border border-emerald-200/80">
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="font-bold text-emerald-900 text-base">3. Vốn chủ sở hữu (Equity)</h3>
-              <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Loại 4</span>
-            </div>
-            <p class="text-xs text-slate-600 leading-relaxed mb-3">
-              Giá trị vốn tự có của doanh nghiệp, được tính bằng chênh lệch: <code class="bg-white px-1.5 py-0.5 rounded font-semibold">Tài sản - Nợ phải trả</code>.
-            </p>
-            <ul class="text-xs text-slate-700 space-y-1.5 border-t border-emerald-200/60 pt-2.5">
-              <li>• <strong>Vốn đầu tư của CSH:</strong> Vốn góp ban đầu và vốn góp bổ sung của các thành viên/cổ đông.</li>
-              <li>• <strong>Lợi nhuận sau thuế chưa phân phối</strong> và các quỹ chuyên dùng (Quỹ đầu tư phát triển...).</li>
-            </ul>
-          </div>
-
-          <!-- 4. Doanh thu -->
-          <div class="p-5 rounded-xl bg-indigo-50/60 border border-indigo-200/80">
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="font-bold text-indigo-900 text-base">4. Doanh thu & Thu nhập</h3>
-              <span class="text-xs font-bold px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">Loại 5 & 7</span>
-            </div>
-            <p class="text-xs text-slate-600 leading-relaxed">
-              Tổng giá trị lợi ích kinh tế thu được trong kỳ làm <strong>tăng vốn chủ sở hữu</strong> (không bao gồm phần chủ sở hữu góp thêm vốn). Gồm: Doanh thu bán hàng & cung cấp dịch vụ, Doanh thu tài chính, Thu nhập khác.
-            </p>
-          </div>
-
-          <!-- 5. Chi phí -->
-          <div class="p-5 rounded-xl bg-rose-50/60 border border-rose-200/80 md:col-span-2">
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="font-bold text-rose-900 text-base">5. Chi phí: Phân biệt Chi phí thời kỳ vs Chi phí vốn hóa</h3>
-              <span class="text-xs font-bold px-2 py-0.5 rounded bg-rose-100 text-rose-800">Loại 6 & 8</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-700 mt-2">
-              <div class="bg-white p-3 rounded-lg border border-rose-100">
-                <span class="font-bold text-rose-800 block mb-1">Chi phí thời kỳ (Xác định KQKD):</span>
-                Khoản giảm lợi ích kinh tế trong kỳ nhằm tạo ra doanh thu, làm <strong>giảm Vốn CSH</strong> (VD: Giá vốn hàng bán, Lương nhân viên bán hàng, Tiền điện nước văn phòng).
-              </div>
-              <div class="bg-white p-3 rounded-lg border border-rose-100">
-                <span class="font-bold text-brand-800 block mb-1">Chi phí vốn hóa (Hình thành Tài sản):</span>
-                Khoản chi ra để tạo nên hoặc làm gia tăng giá trị <strong>Tài sản</strong> (VD: Chi phí vận chuyển hàng mua về nhập kho, Chi phí lắp đặt chạy thử máy móc thiết bị).
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- INTERACTIVE SANDBOX: CÔNG TY ANAM -->
-      <div class="bg-white rounded-2xl p-6 sm:p-8 border-2 border-brand-200 shadow-sm">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-200">
-          <div>
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-emeraldCustom-100 text-emeraldCustom-700 text-xs font-bold mb-1.5">
-              <span>⚡ MÔ PHỎNG TƯƠNG TÁC</span>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900">Phòng Thí Nghiệm Cân Bằng Kế Toán (Ví dụ Công ty ANAM)</h3>
-            <p class="text-sm text-slate-600 mt-1">
-              Khởi đầu ngày 01/01: Ông Nam góp vốn thành lập Công ty ANAM gồm Tiền gửi ngân hàng <strong>8.000 trđ</strong> và Văn phòng <strong>12.000 trđ</strong>. Hãy bấm thực hiện từng nghiệp vụ bên dưới để quan sát phương trình kế toán tự động cân bằng!
-            </p>
-          </div>
-          <button onclick="resetAnamSimulation()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition shrink-0 self-start">
-            ↺ Đặt lại trạng thái ban đầu
-          </button>
-        </div>
-
-        <!-- Live Accounting Equation Banner -->
-        <div class="my-6 p-4 sm:p-5 rounded-2xl bg-slate-900 text-white shadow-inner">
-          <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold text-center mb-3">
-            Phương trình Cân bằng Kế toán Mở rộng (Đơn vị: triệu đồng)
-          </div>
-          <div class="grid grid-cols-1 lg:grid-cols-11 gap-3 items-center text-center">
-            <!-- Left Side: Assets -->
-            <div class="lg:col-span-4 bg-slate-800/90 p-3.5 rounded-xl border border-blue-500/40">
-              <div class="text-xs text-blue-300 font-medium">TỔNG TÀI SẢN (TSNH + TSDH)</div>
-              <div id="eq-total-assets" class="text-2xl sm:text-3xl font-bold text-blue-400 mt-1">20.000</div>
-              <div class="text-[11px] text-slate-400 mt-1" id="eq-assets-breakdown">TSNH: 8.000 | TSDH: 12.000</div>
-            </div>
-
-            <!-- Equal Sign -->
-            <div class="lg:col-span-1 flex flex-col items-center justify-center">
-              <span class="w-10 h-10 rounded-full bg-emeraldCustom-600 text-white font-bold text-xl flex items-center justify-center shadow-md">=</span>
-              <span class="text-[10px] text-emerald-400 font-bold mt-1">LUÔN CÂN BẰNG</span>
-            </div>
-
-            <!-- Right Side: Liabilities + Equity + (Rev - Exp) -->
-            <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-slate-800/90 p-3.5 rounded-xl border border-emerald-500/40">
-              <div class="p-2 rounded-lg bg-slate-900/60">
-                <div class="text-[11px] text-amber-300 font-medium">NỢ PHẢI TRẢ</div>
-                <div id="eq-liabilities" class="text-lg sm:text-xl font-bold text-amber-400 mt-0.5">0</div>
-              </div>
-              <div class="p-2 rounded-lg bg-slate-900/60">
-                <div class="text-[11px] text-emerald-300 font-medium">VỐN GÓP CSH</div>
-                <div id="eq-equity" class="text-lg sm:text-xl font-bold text-emerald-400 mt-0.5">20.000</div>
-              </div>
-              <div class="p-2 rounded-lg bg-slate-900/60">
-                <div class="text-[11px] text-purple-300 font-medium">LỢI NHUẬN (DT - CP)</div>
-                <div id="eq-profit" class="text-lg sm:text-xl font-bold text-purple-300 mt-0.5">0</div>
-                <div class="text-[10px] text-slate-400" id="eq-rev-exp">DT: 0 - CP: 0</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Detailed Accounts Breakdown Grid -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 mb-6 text-center text-xs">
-          <div class="p-2.5 rounded-xl bg-blue-50 border border-blue-100">
-            <div class="text-slate-500">Tiền mặt (111)</div>
-            <div id="acc-cash" class="font-bold text-slate-900 text-sm mt-1">0</div>
-          </div>
-          <div class="p-2.5 rounded-xl bg-blue-50 border border-blue-100">
-            <div class="text-slate-500">TGNH (112)</div>
-            <div id="acc-bank" class="font-bold text-slate-900 text-sm mt-1">8.000</div>
-          </div>
-          <div class="p-2.5 rounded-xl bg-blue-50 border border-blue-100">
-            <div class="text-slate-500">Hàng hóa (156)</div>
-            <div id="acc-inv" class="font-bold text-slate-900 text-sm mt-1">0</div>
-          </div>
-          <div class="p-2.5 rounded-xl bg-blue-50 border border-blue-100">
-            <div class="text-slate-500">TSCĐ (211)</div>
-            <div id="acc-fa" class="font-bold text-slate-900 text-sm mt-1">12.000</div>
-          </div>
-          <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-100">
-            <div class="text-slate-500">Phải trả NB (331)</div>
-            <div id="acc-ap" class="font-bold text-slate-900 text-sm mt-1">0</div>
-          </div>
-          <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-100">
-            <div class="text-slate-500">Vay NH (341)</div>
-            <div id="acc-loan" class="font-bold text-slate-900 text-sm mt-1">0</div>
-          </div>
-          <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-100">
-            <div class="text-slate-500">Vốn CSH (411)</div>
-            <div id="acc-cap" class="font-bold text-slate-900 text-sm mt-1">20.000</div>
-          </div>
-          <div class="p-2.5 rounded-xl bg-purple-50 border border-purple-100">
-            <div class="text-slate-500">DT - CP</div>
-            <div id="acc-net" class="font-bold text-slate-900 text-sm mt-1">0</div>
-          </div>
-        </div>
-
-        <!-- Preset Transactions & Custom Input -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- Preset 7 Transactions from Textbook -->
-          <div class="lg:col-span-7 space-y-2.5">
-            <h4 class="font-bold text-sm text-slate-800 mb-2">7 Nghiệp vụ kinh tế phát sinh tại Công ty ANAM (Bấm để thực hiện):</h4>
-            <div id="anam-tx-buttons" class="space-y-2">
-              <!-- Generated by JS -->
-            </div>
-          </div>
-
-          <!-- Custom Transaction Creator & Analysis Log -->
-          <div class="lg:col-span-5 flex flex-col justify-between space-y-4">
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-              <h4 class="font-bold text-sm text-slate-800 mb-3">Tự thêm nghiệp vụ thử nghiệm:</h4>
-              <div class="space-y-3 text-xs">
-                <div>
-                  <label class="block font-semibold text-slate-600 mb-1">Chọn kịch bản nghiệp vụ:</label>
-                  <select id="custom-anam-type" class="w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 focus:ring-2 focus:ring-brand-500 outline-none">
-                    <option value="buy_inv_cash">Mua hàng hóa nhập kho trả bằng Tiền mặt (Loại 1: TS↑ TS↓)</option>
-                    <option value="borrow_bank">Vay ngân hàng nhận qua Tiền gửi ngân hàng (Loại 3: TS↑ NV↑)</option>
-                    <option value="pay_loan_bank">Chuyển khoản TGNH trả nợ Vay ngân hàng (Loại 4: TS↓ NV↓)</option>
-                    <option value="sell_service_bank">Cung cấp dịch vụ thu tiền qua TGNH (Loại 3: TS↑ DT↑)</option>
-                    <option value="expense_cash">Chi Tiền mặt trả phí quảng cáo trong kỳ (Loại 4: TS↓ CP↑)</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="block font-semibold text-slate-600 mb-1">Số tiền (triệu đồng):</label>
-                  <input type="number" id="custom-anam-amount" value="200" min="1" class="w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 focus:ring-2 focus:ring-brand-500 outline-none" />
-                </div>
-                <button onclick="runCustomAnamTx()" class="w-full py-2.5 rounded-lg bg-brand-700 hover:bg-brand-800 text-white font-semibold transition">
-                  + Thực hiện nghiệp vụ này
-                </button>
-              </div>
-            </div>
-
-            <!-- Live Analysis Box -->
-            <div class="p-4 rounded-xl bg-emeraldCustom-50 border border-emeraldCustom-600/30 flex-1">
-              <div class="text-xs font-bold text-emeraldCustom-700 uppercase tracking-wide mb-1">Phân tích quan hệ đối ứng vừa thực hiện</div>
-              <div id="anam-feedback" class="text-sm text-slate-700 leading-relaxed">
-                Hãy chọn một nghiệp vụ bên trái để xem phân tích biến động Tài sản, Nguồn vốn và loại Quan hệ đối ứng kế toán (Loại 1, 2, 3 hay 4).
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4 Types of Accounting Correspondence Summary -->
-      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">
-        <h3 class="text-lg font-bold text-slate-900 mb-4">Tóm tắt 4 Loại Quan hệ đối ứng kế toán</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-bold text-xs">Loại 1</span>
-            <h4 class="font-bold text-slate-900 mt-2">Tài sản Tăng &ndash; Tài sản Giảm</h4>
-            <p class="text-xs text-slate-600 mt-1">Thay đổi cơ cấu tài sản. <strong>Tổng Tài sản không đổi</strong> (VD: Rút TGNH nhập quỹ tiền mặt).</p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-xs">Loại 2</span>
-            <h4 class="font-bold text-slate-900 mt-2">Nguồn vốn Tăng &ndash; Nguồn vốn Giảm</h4>
-            <p class="text-xs text-slate-600 mt-1">Thay đổi cơ cấu nguồn vốn. <strong>Tổng Nguồn vốn không đổi</strong> (VD: Vay ngân hàng trả nợ người bán).</p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-xs">Loại 3</span>
-            <h4 class="font-bold text-slate-900 mt-2">Tài sản Tăng &ndash; Nguồn vốn Tăng</h4>
-            <p class="text-xs text-slate-600 mt-1">Quy mô doanh nghiệp mở rộng. <strong>Tổng TS và Tổng NV cùng tăng</strong> (VD: Mua hàng chưa trả tiền).</p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold text-xs">Loại 4</span>
-            <h4 class="font-bold text-slate-900 mt-2">Tài sản Giảm &ndash; Nguồn vốn Giảm</h4>
-            <p class="text-xs text-slate-600 mt-1">Quy mô doanh nghiệp thu hẹp. <strong>Tổng TS và Tổng NV cùng giảm</strong> (VD: Chi tiền trả nợ người bán).</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="flex justify-between">
-        <button onclick="switchTab('tab-1')" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">
-          ← Chương 1
-        </button>
-        <button onclick="switchTab('tab-3')" class="px-5 py-3 rounded-xl bg-brand-700 text-white font-semibold text-sm hover:bg-brand-800 transition flex items-center gap-2 shadow-sm">
-          <span>Tiếp tục Chương 3: Tài khoản & Ghi kép</span>
-          <span>→</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- TAB 3: TÀI KHOẢN & GHI KÉP (CHƯƠNG 3)                                 -->
-    <!-- ===================================================================== -->
-    <section id="tab-3" class="tab-content hidden fade-in space-y-8">
-      <!-- Intro & T-Account Structures -->
-      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold mb-3">
-          <span>Chương 3</span>
-          <span>•</span>
-          <span>Hệ thống tài khoản Thông tư 200</span>
-        </div>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Tài khoản kế toán & Nguyên tắc Ghi kép</h2>
-        <p class="text-slate-600 mt-2 leading-relaxed">
-          Mỗi tài khoản kế toán được mô phỏng dưới dạng <strong>chữ "T"</strong> với bên trái là <strong>Nợ (Debit)</strong> và bên phải là <strong>Có (Credit)</strong>. Lưu ý: "Nợ" và "Có" chỉ là thuật ngữ quy ước vị trí, không mang nghĩa là "mắc nợ" hay "sở hữu".
-        </p>
-
-        <!-- 5 T-Account Diagrams -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-6">
-          <!-- TK Tài sản -->
-          <div class="p-4 rounded-xl bg-blue-50/50 border border-blue-200">
-            <div class="text-center font-bold text-brand-900 text-sm pb-2 t-account-top">
-              TK TÀI SẢN (Loại 1 & 2)
-            </div>
-            <div class="grid grid-cols-2 text-xs pt-2">
-              <div class="pr-2 t-account-divider space-y-1.5">
-                <div class="font-bold text-brand-700">BÊN NỢ (+)</div>
-                <div>• SDĐK: Tài sản đầu kỳ</div>
-                <div class="text-emeraldCustom-700 font-semibold">• SPS TĂNG (+)</div>
-                <div class="pt-2 border-t border-dashed border-slate-300 font-bold">SDCK: Tài sản cuối kỳ</div>
-              </div>
-              <div class="pl-2 space-y-1.5">
-                <div class="font-bold text-slate-600">BÊN CÓ (-)</div>
-                <div class="text-rose-600 font-semibold">• SPS GIẢM (-)</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- TK Nợ phải trả -->
-          <div class="p-4 rounded-xl bg-amber-50/50 border border-amber-200">
-            <div class="text-center font-bold text-amber-900 text-sm pb-2 t-account-top">
-              TK NỢ PHẢI TRẢ (Loại 3)
-            </div>
-            <div class="grid grid-cols-2 text-xs pt-2">
-              <div class="pr-2 t-account-divider space-y-1.5">
-                <div class="font-bold text-slate-600">BÊN NỢ (-)</div>
-                <div class="text-rose-600 font-semibold">• SPS GIẢM (-)</div>
-              </div>
-              <div class="pl-2 space-y-1.5">
-                <div class="font-bold text-amber-800">BÊN CÓ (+)</div>
-                <div>• SDĐK: Nợ đầu kỳ</div>
-                <div class="text-emeraldCustom-700 font-semibold">• SPS TĂNG (+)</div>
-                <div class="pt-2 border-t border-dashed border-slate-300 font-bold">SDCK: Nợ cuối kỳ</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- TK Vốn chủ sở hữu -->
-          <div class="p-4 rounded-xl bg-emerald-50/50 border border-emerald-200">
-            <div class="text-center font-bold text-emerald-900 text-sm pb-2 t-account-top">
-              TK VỐN CHỦ SỞ HỮU (Loại 4)
-            </div>
-            <div class="grid grid-cols-2 text-xs pt-2">
-              <div class="pr-2 t-account-divider space-y-1.5">
-                <div class="font-bold text-slate-600">BÊN NỢ (-)</div>
-                <div class="text-rose-600 font-semibold">• SPS GIẢM (-)</div>
-              </div>
-              <div class="pl-2 space-y-1.5">
-                <div class="font-bold text-emerald-800">BÊN CÓ (+)</div>
-                <div>• SDĐK: Vốn đầu kỳ</div>
-                <div class="text-emeraldCustom-700 font-semibold">• SPS TĂNG (+)</div>
-                <div class="pt-2 border-t border-dashed border-slate-300 font-bold">SDCK: Vốn cuối kỳ</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- TK Doanh thu -->
-          <div class="p-4 rounded-xl bg-indigo-50/50 border border-indigo-200">
-            <div class="text-center font-bold text-indigo-900 text-sm pb-2 t-account-top">
-              TK DOANH THU (Loại 5 & 7)
-            </div>
-            <div class="grid grid-cols-2 text-xs pt-2">
-              <div class="pr-2 t-account-divider space-y-1.5">
-                <div class="font-bold text-slate-600">BÊN NỢ (-)</div>
-                <div class="text-rose-600">• Giảm trừ / Kết chuyển cuối kỳ</div>
-              </div>
-              <div class="pl-2 space-y-1.5">
-                <div class="font-bold text-indigo-800">BÊN CÓ (+)</div>
-                <div class="text-emeraldCustom-700 font-semibold">• SPS TĂNG (+)</div>
-              </div>
-            </div>
-            <div class="text-[11px] text-center text-slate-500 mt-2 italic">Không có số dư cuối kỳ (TK tạm thời)</div>
-          </div>
-
-          <!-- TK Chi phí -->
-          <div class="p-4 rounded-xl bg-rose-50/50 border border-rose-200">
-            <div class="text-center font-bold text-rose-900 text-sm pb-2 t-account-top">
-              TK CHI PHÍ (Loại 6 & 8)
-            </div>
-            <div class="grid grid-cols-2 text-xs pt-2">
-              <div class="pr-2 t-account-divider space-y-1.5">
-                <div class="font-bold text-rose-800">BÊN NỢ (+)</div>
-                <div class="text-emeraldCustom-700 font-semibold">• SPS TĂNG (+)</div>
-              </div>
-              <div class="pl-2 space-y-1.5">
-                <div class="font-bold text-slate-600">BÊN CÓ (-)</div>
-                <div class="text-rose-600">• Giảm chi phí / Kết chuyển cuối kỳ</div>
-              </div>
-            </div>
-            <div class="text-[11px] text-center text-slate-500 mt-2 italic">Không có số dư cuối kỳ (TK tạm thời)</div>
-          </div>
-
-          <!-- TK Đặc biệt -->
-          <div class="p-4 rounded-xl bg-slate-100 border border-slate-300">
-            <div class="font-bold text-slate-900 text-sm mb-2">⚠️ Lưu ý Tài khoản đặc biệt</div>
-            <ul class="text-xs text-slate-700 space-y-1.5 leading-relaxed">
-              <li>• <strong>TK Lưỡng tính (131, 331):</strong> Vừa có thể dư Nợ (Phải thu / Ứng trước NB), vừa có thể dư Có (Nhận ứng trước KH / Phải trả NB).</li>
-              <li>• <strong>TK Điều chỉnh giảm Tài sản (214 - Hao mòn TSCĐ, 229 - Dự phòng):</strong> Thuộc nhóm Tài sản nhưng kết cấu <strong>ngược lại</strong> (Tăng bên Có, Giảm bên Nợ).</li>
-              <li>• <strong>TK 521 (Giảm trừ doanh thu):</strong> Tăng bên Nợ, cuối kỳ kết chuyển sang TK 511.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- INTERACTIVE JOURNAL & T-ACCOUNT BUILDER -->
-      <div class="bg-white rounded-2xl p-6 sm:p-8 border-2 border-brand-200 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-200">
-          <div>
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-brand-100 text-brand-800 text-xs font-bold mb-1.5">
-              <span>🛠️ PHÒNG TẬP ĐỊNH KHOẢN & SỔ CHỮ T</span>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900">Thực hành Định khoản & Tự động lên Sổ chữ T</h3>
-            <p class="text-sm text-slate-600 mt-1">
-              Chọn nghiệp vụ mẫu hoặc tự lập định khoản (Ghi Nợ trước, Ghi Có sau). Hệ thống tự kiểm tra cân bằng <code class="bg-slate-100 px-1.5 py-0.5 rounded font-semibold">Tổng Nợ = Tổng Có</code> và vẽ sơ đồ chữ T ngay lập tức.
-            </p>
-          </div>
-          <button onclick="resetJournalBuilder()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition shrink-0 self-start">
-            ↺ Xóa sổ làm lại
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
-          <!-- Left: Form to create Journal Entry -->
-          <div class="lg:col-span-5 space-y-4">
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Nạp nhanh nghiệp vụ mẫu (hoặc tự nhập):</label>
-                <select id="preset-journal-select" onchange="loadPresetJournal()" class="w-full p-2.5 rounded-lg border border-slate-300 bg-white text-xs text-slate-800 focus:ring-2 focus:ring-brand-500 outline-none">
-                  <option value="">-- Chọn nghiệp vụ mẫu để điền nhanh --</option>
-                  <option value="0">1. Chủ sở hữu góp vốn bằng TGNH: 200.000.000 đ</option>
-                  <option value="1">2. Mua nguyên vật liệu nhập kho chưa trả tiền NB: 50.000.000 đ</option>
-                  <option value="2">3. Chuyển khoản TGNH trả nợ người bán: 30.000.000 đ</option>
-                  <option value="3">4. Rút tiền gửi ngân hàng nhập quỹ tiền mặt: 40.000.000 đ</option>
-                  <option value="4">5. Bán hàng hóa thu ngay bằng tiền mặt: 80.000.000 đ</option>
-                  <option value="5">6. Chi tiền mặt thanh toán chi phí bán hàng: 15.000.000 đ</option>
-                </select>
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Diễn giải nghiệp vụ:</label>
-                <input type="text" id="je-desc" placeholder="VD: Mua hàng hóa nhập kho thanh toán chuyển khoản" class="w-full p-2.5 rounded-lg border border-slate-300 bg-white text-xs text-slate-800 focus:ring-2 focus:ring-brand-500 outline-none" />
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-bold text-brand-800 mb-1">Tài khoản ghi NỢ:</label>
-                  <select id="je-debit-acc" class="w-full p-2.5 rounded-lg border border-brand-300 bg-white text-xs text-slate-800 focus:ring-2 focus:ring-brand-500 outline-none">
-                    <!-- Populated by JS -->
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-emeraldCustom-700 mb-1">Tài khoản ghi CÓ:</label>
-                  <select id="je-credit-acc" class="w-full p-2.5 rounded-lg border border-emerald-300 bg-white text-xs text-slate-800 focus:ring-2 focus:ring-emeraldCustom-600 outline-none">
-                    <!-- Populated by JS -->
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Số tiền (đồng):</label>
-                <input type="number" id="je-amount" value="50000000" min="1000" step="1000" class="w-full p-2.5 rounded-lg border border-slate-300 bg-white text-xs text-slate-800 focus:ring-2 focus:ring-brand-500 outline-none" />
-              </div>
-
-              <div id="je-error-msg" class="hidden p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium"></div>
-
-              <button onclick="addJournalEntry()" class="w-full py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold text-sm transition shadow-xs">
-                Ghi sổ Nhật ký & Cập nhật chữ T
-              </button>
-            </div>
-
-            <!-- Journal Log Table -->
-            <div class="rounded-xl border border-slate-200 overflow-hidden">
-              <div class="bg-slate-100 px-4 py-2.5 flex items-center justify-between border-b border-slate-200">
-                <span class="font-bold text-xs text-slate-800">Sổ Nhật Ký Định Khoản</span>
-                <span id="journal-balance-badge" class="text-[11px] font-bold px-2 py-0.5 rounded bg-emeraldCustom-100 text-emeraldCustom-700">
-                  Tổng Nợ = Tổng Có
-                </span>
-              </div>
-              <div class="max-h-64 overflow-y-auto divide-y divide-slate-100 text-xs" id="journal-entries-list">
-                <!-- Populated by JS -->
-              </div>
-            </div>
-          </div>
-
-          <!-- Right: Live T-Accounts Grid -->
-          <div class="lg:col-span-7">
-            <div class="flex items-center justify-between mb-3">
-              <h4 class="font-bold text-sm text-slate-800">Hệ thống Tài khoản chữ "T" (Tự động tổng hợp số dư)</h4>
-              <span class="text-xs text-slate-500">ĐVT: đồng</span>
-            </div>
-            <div id="t-accounts-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <!-- Populated by JS -->
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="flex justify-between">
-        <button onclick="switchTab('tab-2')" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">
-          ← Chương 2
-        </button>
-        <button onclick="switchTab('tab-4')" class="px-5 py-3 rounded-xl bg-brand-700 text-white font-semibold text-sm hover:bg-brand-800 transition flex items-center gap-2 shadow-sm">
-          <span>Tiếp tục Chương 4: Đo lường & Báo cáo tài chính</span>
-          <span>→</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- TAB 4: ĐO LƯỜNG & QUY TRÌNH CUỐI KỲ (CHƯƠNG 4, 5, 6)                  -->
-    <!-- ===================================================================== -->
-    <section id="tab-4" class="tab-content hidden fade-in space-y-8">
-      <!-- Intro -->
-      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold mb-3">
-          <span>Chương 4, 5 & 6</span>
-          <span>•</span>
-          <span>Hoàn tất chu trình kế toán</span>
-        </div>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Đo lường đối tượng, Sổ kế toán & Báo cáo tài chính</h2>
-        <p class="text-slate-600 mt-2 leading-relaxed">
-          Sau khi ghi nhận các nghiệp vụ phát sinh hàng ngày, kế toán tiến hành các công việc cuối kỳ (điều chỉnh, khóa sổ) để lập bộ Báo cáo tài chính hoàn chỉnh.
-        </p>
-
-        <!-- Cost Measurement Formula -->
-        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
-            <h3 class="font-bold text-slate-900 text-base mb-2">📐 Công thức tính Giá gốc Tài sản mua ngoài</h3>
-            <div class="p-3 rounded-lg bg-white border border-slate-200 text-xs font-mono text-brand-800 font-semibold mb-2">
-              Giá gốc = Giá mua + Thuế không hoàn lại + Chi phí trực tiếp - Khoản giảm trừ
-            </div>
-            <p class="text-xs text-slate-600 leading-relaxed">
-              <strong>Ví dụ thực tế (Công ty Mỹ Ngọc):</strong> Mua thiết bị sản xuất giá hóa đơn 850 trđ, vận chuyển 36 trđ, lắp đặt chạy thử 75 trđ, tháo lắp cửa đưa máy vào 1 trđ. Trong quá trình chở bị phạt vi phạm giao thông 1,5 trđ (không tính vào nguyên giá).<br/>
-              &rarr; <strong>Nguyên giá TSCĐ</strong> = 850 + 36 + 75 + 1 = <strong>962 triệu đồng</strong>.
-            </p>
-          </div>
-
-          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
-            <h3 class="font-bold text-slate-900 text-base mb-2">🔄 Trình tự ghi sổ kế toán (Hình thức Nhật ký chung)</h3>
-            <ol class="text-xs text-slate-700 space-y-1.5 list-decimal list-inside">
-              <li><strong>Chứng từ kế toán:</strong> Kiểm tra tính hợp pháp, hợp lệ của chứng từ gốc.</li>
-              <li><strong>Sổ Nhật ký chung:</strong> Ghi chép nghiệp vụ theo trình tự thời gian & định khoản.</li>
-              <li><strong>Sổ Cái & Sổ Chi tiết:</strong> Chuyển số liệu từ Nhật ký chung vào từng tài khoản.</li>
-              <li><strong>Bảng cân đối tài khoản:</strong> Kiểm tra tổng Nợ = tổng Có của tất cả tài khoản.</li>
-              <li><strong>Bút toán điều chỉnh & Khóa sổ (TK 911):</strong> Kết chuyển doanh thu, chi phí xác định lãi/lỗ.</li>
-              <li><strong>Lập Báo cáo tài chính:</strong> Bảng CĐKT, Báo cáo KQHĐKD, Lưu chuyển tiền tệ, Thuyết minh.</li>
-            </ol>
-          </div>
-        </div>
-      </div>
-
-      <!-- Adjusting & Closing Entries -->
-      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">
-        <h3 class="text-xl font-bold text-slate-900 mb-4">Bút toán Điều chỉnh cuối kỳ & Khóa sổ (TK 911)</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div class="p-4 rounded-xl border border-blue-200 bg-blue-50/40">
-            <h4 class="font-bold text-brand-900 text-sm mb-2">1. Các nhóm Bút toán điều chỉnh cuối kỳ</h4>
-            <ul class="space-y-2 text-slate-700">
-              <li><strong>• Chi phí trả trước (TK 242):</strong> Phân bổ chi phí đã trả nhiều kỳ vào kỳ hiện tại.<br/>
-                <code class="text-brand-800 font-semibold">Nợ TK Chi phí (641, 642...) / Có TK 242</code>
-              </li>
-              <li><strong>• Doanh thu chưa thực hiện (TK 3387):</strong> Ghi nhận phần doanh thu đã hoàn thành nghĩa vụ.<br/>
-                <code class="text-brand-800 font-semibold">Nợ TK 3387 / Có TK 511</code>
-              </li>
-              <li><strong>• Chi phí dồn tích (TK 335):</strong> Ghi nhận chi phí đã phát sinh nhưng chưa trả tiền (VD: lãi vay trả sau).<br/>
-                <code class="text-brand-800 font-semibold">Nợ TK Chi phí (635, 642...) / Có TK 335</code>
-              </li>
-              <li><strong>• Doanh thu dồn tích:</strong> Dịch vụ đã cung cấp nhưng chưa xuất hóa đơn.<br/>
-                <code class="text-brand-800 font-semibold">Nợ TK 131 / Có TK 511</code>
-              </li>
-            </ul>
-          </div>
-
-          <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/40">
-            <h4 class="font-bold text-emerald-900 text-sm mb-2">2. Bút toán Khóa sổ cuối kỳ (Xác định KQKD)</h4>
-            <ul class="space-y-2 text-slate-700">
-              <li><strong>• Bước 1 - Kết chuyển Doanh thu thuần:</strong><br/>
-                <code class="text-emeraldCustom-700 font-semibold">Nợ TK 511, 515, 711 / Có TK 911</code>
-              </li>
-              <li><strong>• Bước 2 - Kết chuyển Chi phí trong kỳ:</strong><br/>
-                <code class="text-emeraldCustom-700 font-semibold">Nợ TK 911 / Có TK 632, 635, 641, 642, 811</code>
-              </li>
-              <li><strong>• Bước 3 - Tính thuế TNDN (nếu có lãi, thuế suất 20%) & Kết chuyển:</strong><br/>
-                <code class="text-emeraldCustom-700 font-semibold">Nợ TK 821 / Có TK 3334</code> &rarr; <code class="text-emeraldCustom-700 font-semibold">Nợ TK 911 / Có TK 821</code>
-              </li>
-              <li><strong>• Bước 4 - Kết chuyển Lãi (hoặc Lỗ) sau thuế:</strong><br/>
-                Nếu Lãi: <code class="text-emeraldCustom-700 font-semibold">Nợ TK 911 / Có TK 421</code> (Nếu Lỗ: ghi ngược lại).
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- Sample Financial Statements -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Income Statement Sample -->
-        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="font-bold text-slate-900 text-base">Mẫu Báo cáo Kết quả Hoạt động Kinh doanh</h3>
-            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">Mẫu B02-DN</span>
-          </div>
-          <p class="text-xs text-slate-500 mb-3">Phản ánh doanh thu, chi phí và lợi nhuận trong <strong>một kỳ kế toán</strong> (VD: Công ty Bảo An, ĐVT: nghìn đồng).</p>
-          <div class="overflow-x-auto border border-slate-200 rounded-xl">
-            <table class="w-full text-xs">
-              <thead class="bg-slate-100 text-slate-700 border-b border-slate-200">
-                <tr>
-                  <th class="p-2.5 text-left">Chỉ tiêu</th>
-                  <th class="p-2.5 text-right">Số tiền</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100">
-                <tr><td class="p-2.5">1. Doanh thu bán hàng & CCDV</td><td class="p-2.5 text-right font-medium">39.800</td></tr>
-                <tr><td class="p-2.5">2. Các khoản giảm trừ doanh thu</td><td class="p-2.5 text-right text-slate-400">0</td></tr>
-                <tr class="bg-slate-50 font-semibold"><td class="p-2.5">3. Doanh thu thuần (10 = 01 - 02)</td><td class="p-2.5 text-right">39.800</td></tr>
-                <tr><td class="p-2.5">4. Giá vốn hàng bán</td><td class="p-2.5 text-right text-rose-600">(18.950)</td></tr>
-                <tr class="bg-blue-50/50 font-bold text-brand-900"><td class="p-2.5">5. Lợi nhuận gộp (20 = 10 - 11)</td><td class="p-2.5 text-right">20.850</td></tr>
-                <tr><td class="p-2.5">6. Chi phí bán hàng</td><td class="p-2.5 text-right text-rose-600">(7.260)</td></tr>
-                <tr><td class="p-2.5">7. Chi phí quản lý doanh nghiệp</td><td class="p-2.5 text-right text-rose-600">(8.995)</td></tr>
-                <tr class="bg-slate-50 font-bold"><td class="p-2.5">8. Tổng lợi nhuận kế toán trước thuế</td><td class="p-2.5 text-right">4.595</td></tr>
-                <tr><td class="p-2.5">9. Chi phí thuế TNDN (20%)</td><td class="p-2.5 text-right text-rose-600">(919)</td></tr>
-                <tr class="bg-emeraldCustom-50 font-bold text-emeraldCustom-700"><td class="p-2.5">10. Lợi nhuận sau thuế TNDN</td><td class="p-2.5 text-right">3.676</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Balance Sheet Sample -->
-        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="font-bold text-slate-900 text-base">Mẫu Bảng Cân Đối Kế Toán Rút Gọn</h3>
-            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">Mẫu B01-DN</span>
-          </div>
-          <p class="text-xs text-slate-500 mb-3">Phản ánh tình hình Tài sản & Nguồn vốn tại <strong>một thời điểm</strong> (VD: Công ty Tâm An, ĐVT: triệu đồng).</p>
-          <div class="overflow-x-auto border border-slate-200 rounded-xl">
-            <table class="w-full text-xs">
-              <thead class="bg-slate-100 text-slate-700 border-b border-slate-200">
-                <tr>
-                  <th class="p-2.5 text-left">TÀI SẢN & NGUỒN VỐN</th>
-                  <th class="p-2.5 text-right">Số tiền</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100">
-                <tr class="bg-blue-50/40 font-bold text-brand-900"><td class="p-2.5">A. TÀI SẢN NGẮN HẠN</td><td class="p-2.5 text-right">35.000</td></tr>
-                <tr><td class="p-2.5 pl-5">• Tiền mặt & Tiền gửi ngân hàng</td><td class="p-2.5 text-right">14.500</td></tr>
-                <tr><td class="p-2.5 pl-5">• Phải thu của khách hàng</td><td class="p-2.5 text-right">5.500</td></tr>
-                <tr><td class="p-2.5 pl-5">• Hàng hóa tồn kho</td><td class="p-2.5 text-right">15.000</td></tr>
-                <tr class="bg-blue-50/40 font-bold text-brand-900"><td class="p-2.5">B. TÀI SẢN DÀI HẠN</td><td class="p-2.5 text-right">6.000</td></tr>
-                <tr><td class="p-2.5 pl-5">• Nguyên giá TSCĐ hữu hình (9.000) & Hao mòn (-3.000)</td><td class="p-2.5 text-right">6.000</td></tr>
-                <tr class="bg-brand-800 text-white font-bold"><td class="p-2.5">TỔNG CỘNG TÀI SẢN (A + B)</td><td class="p-2.5 text-right">41.000</td></tr>
-                <tr class="bg-amber-50/50 font-bold text-amber-900"><td class="p-2.5">C. NỢ PHẢI TRẢ (Phải trả NB 4.000 + Vay NH 8.000)</td><td class="p-2.5 text-right">12.000</td></tr>
-                <tr class="bg-emerald-50/50 font-bold text-emerald-900"><td class="p-2.5">D. VỐN CHỦ SỞ HỮU (Vốn góp 25.500 + LNST CPP 3.500)</td><td class="p-2.5 text-right">29.000</td></tr>
-                <tr class="bg-emeraldCustom-700 text-white font-bold"><td class="p-2.5">TỔNG CỘNG NGUỒN VỐN (C + D)</td><td class="p-2.5 text-right">41.000</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <div class="flex justify-between">
-        <button onclick="switchTab('tab-3')" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">
-          ← Chương 3
-        </button>
-        <button onclick="switchTab('tab-5')" class="px-5 py-3 rounded-xl bg-emeraldCustom-600 text-white font-semibold text-sm hover:bg-emeraldCustom-700 transition flex items-center gap-2 shadow-sm">
-          <span>Chuyển sang Phần 5: Trắc nghiệm & Bài tập có lời giải</span>
-          <span>→</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- TAB 5: BÀI TẬP THỰC HÀNH CÓ LỜI GIẢI & TRẮC NGHIỆM                    -->
-    <!-- ===================================================================== -->
-    <section id="tab-5" class="tab-content hidden fade-in space-y-8">
-      <!-- Header -->
-      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emeraldCustom-50 text-emeraldCustom-700 text-xs font-semibold mb-3">
-          <span>Phần 5</span>
-          <span>•</span>
-          <span>Luyện tập & Kiểm tra kiến thức</span>
-        </div>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Trắc nghiệm nhanh & Bài tập tự luận có lời giải chi tiết</h2>
-        <p class="text-slate-600 mt-2 leading-relaxed">
-          Củng cố toàn bộ kiến thức từ Chương 1 đến Chương 6 thông qua 10 câu hỏi trắc nghiệm chấm điểm tự động và 6 bài tập tình huống chuẩn giáo trình kèm hướng dẫn giải từng bước.
-        </p>
-
-        <!-- Sub-navigation pills -->
-        <div class="flex flex-wrap gap-2 mt-5 pt-5 border-t border-slate-100">
-          <button id="btn-sub-quiz" onclick="switchExerciseMode('quiz')" class="px-4 py-2.5 rounded-xl bg-brand-700 text-white font-semibold text-sm transition shadow-xs">
-            Phần A: Trắc nghiệm nhanh (10 câu)
-          </button>
-          <button id="btn-sub-essay" onclick="switchExerciseMode('essay')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 font-semibold text-sm transition">
-            Phần B: Bài tập tự luận tình huống (6 bài có lời giải)
-          </button>
-        </div>
-      </div>
-
-      <!-- PART A: 10-QUESTION INTERACTIVE QUIZ -->
-      <div id="exercise-quiz-section" class="space-y-5">
-        <div id="quiz-score-banner" class="hidden bg-white rounded-2xl p-6 border-2 border-emeraldCustom-600 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-emeraldCustom-700">Kết quả bài làm của bạn</span>
-            <h3 id="quiz-score-title" class="text-2xl font-bold text-slate-900 mt-1">Bạn đạt 0/10 câu đúng</h3>
-            <p id="quiz-score-desc" class="text-sm text-slate-600 mt-1">Xem chi tiết giải thích bên dưới từng câu hỏi.</p>
-          </div>
-          <button onclick="resetQuiz()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm transition shrink-0">
-            ↺ Làm lại bài trắc nghiệm
-          </button>
-        </div>
-
-        <div id="quiz-container" class="space-y-4">
-          <!-- Populated by JS -->
-        </div>
-
-        <div class="flex justify-center pt-2">
-          <button id="submit-quiz-btn" onclick="submitQuiz()" class="px-8 py-3.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-base transition shadow-md">
-            Nộp bài & Xem đáp án giải thích
-          </button>
-        </div>
-      </div>
-
-      <!-- PART B: 6 TEXTBOOK CASE STUDIES WITH HINTS & STEP-BY-STEP SOLUTIONS -->
-      <div id="exercise-essay-section" class="hidden space-y-6">
-        <div id="essay-container" class="space-y-6">
-          <!-- Populated by JS -->
-        </div>
-      </div>
-
-      <div class="flex justify-start">
-        <button onclick="switchTab('tab-4')" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">
-          ← Quay lại Chương 4
-        </button>
-      </div>
-    </section>
-
-  </main>
-
-  <script>
-    // =========================================================================
-    // 1. DATA DEFINITIONS (Bám sát Giáo trình Nguyên lý Kế toán & TT 200)
-    // =========================================================================
-
-    const principlesData = [
-      {
-        id: 'p1',
-        title: '1. Nguyên tắc Thực thể kinh doanh',
-        tag: 'Giả thiết cơ bản',
-        summary: 'Mọi đơn vị kế toán phải được tách biệt hoàn toàn với chủ sở hữu và các đơn vị kinh tế khác. Giao dịch cá nhân của chủ sở hữu không được ghi vào sổ sách của doanh nghiệp.',
-        exampleTitle: 'Ví dụ: Công ty TNHH Bình Phú & Ông Nguyễn Lê Định',
-        exampleText: 'Ông Định là chủ sở hữu Công ty Bình Phú. Ông chi 4,5 triệu đồng tiền cá nhân để trả lãi cho khoản vay tiêu dùng riêng của gia đình. Khoản này tuyệt đối KHÔNG được ghi vào chi phí của Công ty Bình Phú.'
-      },
-      {
-        id: 'p2',
-        title: '2. Nguyên tắc Hoạt động liên tục',
-        tag: 'Giả thiết cơ bản',
-        summary: 'Báo cáo tài chính được lập trên giả định doanh nghiệp đang hoạt động liên tục và sẽ tiếp tục hoạt động bình thường trong tương lai gần (không giải thể hay thu hẹp quy mô đáng kể).',
-        exampleTitle: 'Ví dụ: Công ty Quảng Đà thanh lý tài sản',
-        exampleText: 'Nhờ giả định hoạt động liên tục mà tài sản được ghi theo giá gốc và phân loại thành Ngắn hạn / Dài hạn. Nếu Công ty Quảng Đà quyết định ngừng kinh doanh và thanh lý toàn bộ tài sản trong 3 tháng tới, BCTC không được lập theo giá gốc nữa mà phải theo giá trị thuần có thể thực hiện (giá thanh lý).'
-      },
-      {
-        id: 'p3',
-        title: '3. Nguyên tắc Kỳ kế toán',
-        tag: 'Kịp thời',
-        summary: 'Vòng đời hoạt động liên tục của doanh nghiệp được chia thành các khoảng thời gian bằng nhau (tháng, quý, năm) để lập báo cáo cung cấp thông tin kịp thời cho người sử dụng.',
-        exampleTitle: 'Ví dụ: Niên độ kế toán (Năm tài chính)',
-        exampleText: 'Ở Việt Nam, kỳ kế toán năm phổ biến trùng với năm dương lịch (01/01 đến 31/12). Tuy nhiên, một số doanh nghiệp có tính thời vụ đặc thù có thể chọn năm tài chính 12 tháng bắt đầu từ ngày đầu quý khác (VD: 01/04 năm nay đến 31/03 năm sau).'
-      },
-      {
-        id: 'p4',
-        title: '4. Nguyên tắc Cơ sở dồn tích',
-        tag: 'VAS 01 - Trọng tâm',
-        summary: 'Mọi nghiệp vụ kinh tế phải được ghi sổ tại thời điểm phát sinh, KHÔNG căn cứ vào thời điểm thực tế thu tiền hoặc chi tiền.',
-        exampleTitle: 'Ví dụ: Công ty IT Services sửa chữa máy tính cho Dell',
-        exampleText: 'Ngày 30/06, IT Services hoàn tất dịch vụ sửa chữa và xuất hóa đơn cho Dell, nhưng đến ngày 03/07 Dell mới thanh toán tiền. Kế toán phải ghi nhận doanh thu vào tháng 06 (khi hoàn thành nghĩa vụ), không chờ đến tháng 07.'
-      },
-      {
-        id: 'p5',
-        title: '5. Nguyên tắc Giá gốc (Giá phí lịch sử)',
-        tag: 'VAS 01 - Đo lường',
-        summary: 'Tài sản phải được ghi nhận theo giá gốc: toàn bộ chi phí thực tế doanh nghiệp đã bỏ ra để có được tài sản đó tính đến thời điểm đưa tài sản vào trạng thái sẵn sàng sử dụng.',
-        exampleTitle: 'Ví dụ: Công ty Bình An mua thiết bị sản xuất',
-        exampleText: 'Thiết bị được người bán niêm yết 410 triệu đồng, chuyên gia định giá 420 triệu đồng, nhưng sau khi đàm phán Công ty Bình An mua được với giá thực tế 400 triệu đồng. Kế toán phải ghi nhận thiết bị theo Giá gốc là 400 triệu đồng.'
-      },
-      {
-        id: 'p6',
-        title: '6. Nguyên tắc Phù hợp',
-        tag: 'VAS 01 - Lợi nhuận',
-        summary: 'Việc ghi nhận doanh thu và chi phí phải phù hợp với nhau. Khi ghi nhận một khoản doanh thu thì phải ghi nhận một khoản chi phí tương ứng có liên quan đến việc tạo ra doanh thu đó.',
-        exampleTitle: 'Ví dụ: Công ty FastForward mua bảo hiểm 24 tháng',
-        exampleText: 'Ngày 01/12/20X1, Công ty chi 240 triệu đồng mua bảo hiểm cháy nổ văn phòng cho 24 tháng. Thay vì tính hết 240 triệu vào chi phí tháng 12, kế toán phân bổ đều mỗi tháng 10 triệu đồng (240tr / 24 tháng) vào chi phí từng kỳ.'
-      },
-      {
-        id: 'p7',
-        title: '7. Nguyên tắc Nhất quán',
-        tag: 'VAS 01 - So sánh',
-        summary: 'Các chính sách và phương pháp kế toán doanh nghiệp đã chọn phải được áp dụng thống nhất ít nhất trong một kỳ kế toán năm. Nếu thay đổi phải giải trình rõ trên Thuyết minh BCTC.',
-        exampleTitle: 'Ví dụ: Phương pháp tính giá xuất kho & Khấu hao',
-        exampleText: 'Doanh nghiệp đã chọn phương pháp Nhập trước - Xuất trước (FIFO) để tính giá hàng xuất kho đầu năm thì phải áp dụng xuyên suốt cả năm, không được tùy tiện đổi sang Bình quân gia quyền giữa năm để làm đẹp lợi nhuận.'
-      },
-      {
-        id: 'p8',
-        title: '8. Nguyên tắc Thận trọng & Trọng yếu',
-        tag: 'VAS 01 - Xét đoán',
-        summary: 'Thận trọng: Không đánh giá cao hơn giá trị tài sản/thu nhập; không đánh giá thấp hơn nợ phải trả/chi phí; lập dự phòng khi có rủi ro. Trọng yếu: Thông tin nếu thiếu hoặc sai lệch sẽ làm ảnh hưởng đáng kể đến quyết định của người đọc BCTC.',
-        exampleTitle: 'Ví dụ: Lập dự phòng & Làm tròn số liệu',
-        exampleText: 'Hàng tồn kho có giá gốc 457,6 triệu nhưng giá bán thuần chỉ còn 450 triệu &rarr; phải lập dự phòng giảm giá 7,6 triệu (Thận trọng). Trên BCTC của tập đoàn lớn, số liệu được làm tròn đến hàng triệu đồng vì sai số vài trăm đồng không làm thay đổi quyết định nhà đầu tư (Trọng yếu).'
-      }
-    ];
-
-    // ANAM Simulation Data
-    const anamPresetTransactions = [
-      {
-        id: 1,
-        label: 'NV1: Mua hàng hóa nhập kho 45 trđ, thanh toán bằng chuyển khoản TGNH.',
-        type: 'Loại 1: Tài sản tăng – Tài sản giảm',
-        analysis: 'Hàng hóa (TSNH) tăng +45 trđ, Tiền gửi ngân hàng (TSNH) giảm -45 trđ. Chỉ làm thay đổi cơ cấu tài sản, Tổng Tài sản vẫn giữ nguyên 20.000 trđ.',
-        apply: (s) => { s.inv += 45; s.bank -= 45; }
-      },
-      {
-        id: 2,
-        label: 'NV2: Mua dàn máy tính (TSCĐ) trị giá 150 trđ, chưa thanh toán cho người bán.',
-        type: 'Loại 3: Tài sản tăng – Nguồn vốn tăng',
-        analysis: 'TSCĐ hữu hình (TSDH) tăng +150 trđ, đồng thời Nợ phải trả người bán tăng +150 trđ. Hai vế của phương trình kế toán cùng tăng +150 trđ.',
-        apply: (s) => { s.fa += 150; s.ap += 150; }
-      },
-      {
-        id: 3,
-        label: 'NV3: Chuyển khoản TGNH trả hết nợ cho người bán ở NV2 (150 trđ).',
-        type: 'Loại 4: Tài sản giảm – Nguồn vốn giảm',
-        analysis: 'Tiền gửi ngân hàng giảm -150 trđ và Nợ phải trả người bán giảm -150 trđ. Hai vế của phương trình kế toán cùng giảm -150 trđ.',
-        apply: (s) => { s.bank -= 150; s.ap -= 150; }
-      },
-      {
-        id: 4,
-        label: 'NV4: Chủ sở hữu rút bớt vốn kinh doanh bằng TGNH: 100 trđ.',
-        type: 'Loại 4: Tài sản giảm – Nguồn vốn giảm',
-        analysis: 'Tiền gửi ngân hàng giảm -100 trđ và Vốn đầu tư của chủ sở hữu giảm -100 trđ. Tổng Tài sản và Tổng Nguồn vốn cùng giảm -100 trđ.',
-        apply: (s) => { s.bank -= 100; s.cap -= 100; }
-      },
-      {
-        id: 5,
-        label: 'NV5: Bán hàng hóa cho khách hàng thu ngay bằng Tiền mặt: 50 trđ.',
-        type: 'Loại 3: Tài sản tăng – Nguồn vốn tăng (qua Doanh thu)',
-        analysis: 'Tiền mặt tăng +50 trđ, đồng thời Doanh thu tăng +50 trđ (làm Lợi nhuận & Vốn CSH tăng +50 trđ). Hai vế phương trình cùng tăng +50 trđ.',
-        apply: (s) => { s.cash += 50; s.rev += 50; }
-      },
-      {
-        id: 6,
-        label: 'NV6: Chi Tiền mặt thanh toán tiền điện, nước văn phòng trong tháng: 30 trđ.',
-        type: 'Loại 4: Tài sản giảm – Nguồn vốn giảm (qua Chi phí)',
-        analysis: 'Tiền mặt giảm -30 trđ, đồng thời Chi phí trong kỳ tăng +30 trđ (làm Lợi nhuận & Vốn CSH giảm -30 trđ). Hai vế phương trình cùng giảm -30 trđ.',
-        apply: (s) => { s.cash -= 30; s.exp += 30; }
-      },
-      {
-        id: 7,
-        label: 'NV7: Vay ngân hàng trả nợ trực tiếp cho người bán: 100 trđ.',
-        type: 'Loại 2: Nguồn vốn tăng – Nguồn vốn giảm',
-        analysis: 'Vay ngân hàng (Nợ phải trả) tăng +100 trđ, Phải trả người bán (Nợ phải trả) giảm -100 trđ. Chỉ thay đổi cơ cấu nguồn vốn, Tổng Nguồn vốn không đổi.',
-        apply: (s) => { s.loan += 100; s.ap -= 100; }
-      }
-    ];
-
-    // Accounts List for Journal Builder (TT 200)
-    const chartOfAccounts = [
-      { code: '111', name: 'Tiền mặt', group: 'TS' },
-      { code: '112', name: 'Tiền gửi ngân hàng', group: 'TS' },
-      { code: '131', name: 'Phải thu của khách hàng', group: 'TS' },
-      { code: '152', name: 'Nguyên liệu, vật liệu', group: 'TS' },
-      { code: '153', name: 'Công cụ, dụng cụ', group: 'TS' },
-      { code: '156', name: 'Hàng hóa', group: 'TS' },
-      { code: '211', name: 'Tài sản cố định hữu hình', group: 'TS' },
-      { code: '242', name: 'Chi phí trả trước', group: 'TS' },
-      { code: '331', name: 'Phải trả cho người bán', group: 'NV' },
-      { code: '334', name: 'Phải trả người lao động', group: 'NV' },
-      { code: '341', name: 'Vay và nợ thuê tài chính', group: 'NV' },
-      { code: '411', name: 'Vốn đầu tư của chủ sở hữu', group: 'NV' },
-      { code: '511', name: 'Doanh thu bán hàng & CCDV', group: 'DT' },
-      { code: '632', name: 'Giá vốn hàng bán', group: 'CP' },
-      { code: '641', name: 'Chi phí bán hàng', group: 'CP' },
-      { code: '642', name: 'Chi phí quản lý doanh nghiệp', group: 'CP' }
-    ];
-
-    const presetJournals = [
-      { desc: 'Chủ sở hữu góp vốn bổ sung bằng TGNH', debit: '112', credit: '411', amount: 200000000 },
-      { desc: 'Mua nguyên vật liệu nhập kho chưa trả tiền NB', debit: '152', credit: '331', amount: 50000000 },
-      { desc: 'Chuyển khoản TGNH trả nợ người bán', debit: '331', credit: '112', amount: 30000000 },
-      { desc: 'Rút tiền gửi ngân hàng nhập quỹ tiền mặt', debit: '111', credit: '112', amount: 40000000 },
-      { desc: 'Bán hàng hóa thu ngay bằng tiền mặt', debit: '111', credit: '511', amount: 80000000 },
-      { desc: 'Chi tiền mặt thanh toán chi phí bán hàng', debit: '641', credit: '111', amount: 15000000 }
-    ];
-
-    // Quiz Data (10 questions)
-    const quizQuestions = [
-      {
-        q: 'Câu 1: Ngày 31/10, Công ty Bách Đạt mua một lô đất với giá thỏa thuận thực tế trên hợp đồng là 1.670 triệu đồng (giá chào bán ban đầu 1.850 triệu đồng). Theo nguyên tắc Giá gốc, kế toán ghi sổ lô đất theo giá trị nào?',
-        options: ['1.850 triệu đồng', '1.670 triệu đồng', '1.760 triệu đồng (giá trung bình)', 'Tùy theo giá thị trường cuối năm'],
-        correct: 1,
-        explanation: 'Theo nguyên tắc Giá gốc (VAS 01), tài sản được ghi nhận theo chi phí thực tế ban đầu mà doanh nghiệp đã bỏ ra để có được tài sản đó (1.670 triệu đồng).'
-      },
-      {
-        q: 'Câu 2: Giám đốc Công ty TNHH Bình Phú lấy 50 triệu đồng tiền quỹ của công ty để sửa chiếc xe ô tô cá nhân của mình (không phục vụ kinh doanh) và yêu cầu kế toán hạch toán vào chi phí quản lý doanh nghiệp. Việc này vi phạm nguyên tắc nào?',
-        options: ['Nguyên tắc Nhất quán', 'Nguyên tắc Thận trọng', 'Nguyên tắc Thực thể kinh doanh', 'Nguyên tắc Hoạt động liên tục'],
-        correct: 2,
-        explanation: 'Nguyên tắc Thực thể kinh doanh yêu cầu tách biệt rõ ràng tài sản và giao dịch của đơn vị kinh tế với giao dịch cá nhân của chủ sở hữu.'
-      },
-      {
-        q: 'Câu 3: Công ty tư vấn thuế nhận trước 60 triệu đồng tiền mặt từ khách hàng cho dịch vụ tư vấn trong 6 tháng tới. Tại thời điểm nhận tiền, khoản 60 triệu đồng này được ghi nhận là gì?',
-        options: ['Doanh thu bán hàng và cung cấp dịch vụ', 'Nợ phải trả (Doanh thu chưa thực hiện)', 'Vốn chủ sở hữu', 'Chi phí trả trước'],
-        correct: 1,
-        explanation: 'Theo Cơ sở dồn tích và Nguyên tắc ghi nhận doanh thu, doanh nghiệp chưa cung cấp dịch vụ nên chưa được ghi nhận doanh thu. Đây là nghĩa vụ phải thực hiện cho khách hàng nên là Nợ phải trả (TK 3387 - Doanh thu chưa thực hiện).'
-      },
-      {
-        q: 'Câu 4: Khoản mục nào sau đây được phân loại là "Chi phí vốn hóa" (tính vào giá trị tài sản) thay vì "Chi phí thời kỳ"?',
-        options: ['Chi phí vận chuyển hàng hóa đã mua về nhập kho', 'Chi phí vận chuyển hàng hóa đi giao cho khách hàng', 'Tiền lương nhân viên bộ phận bán hàng', 'Chi phí điện nước văn phòng quản lý'],
-        correct: 0,
-        explanation: 'Chi phí vận chuyển hàng mua về nhập kho làm tăng giá gốc của hàng tồn kho (Tài sản) nên là chi phí vốn hóa. Các khoản còn lại là chi phí thời kỳ (TK 641, 642).'
-      },
-      {
-        q: 'Câu 5: Theo Thông tư 200/2014/TT-BTC, một tư liệu lao động phải thỏa mãn đồng thời hai điều kiện nào để được ghi nhận là Tài sản cố định hữu hình?',
-        options: ['Giá trị >= 10 triệu đồng và thời gian sử dụng > 6 tháng', 'Giá trị >= 30 triệu đồng và thời gian sử dụng > 1 năm', 'Giá trị >= 50 triệu đồng và thời gian sử dụng >= 2 năm', 'Bất kỳ giá trị nào miễn là thời gian sử dụng > 1 năm'],
-        correct: 1,
-        explanation: 'Theo chuẩn mực và chế độ kế toán hiện hành ở Việt Nam, TSCĐ hữu hình phải có thời gian sử dụng trên 1 năm và nguyên giá từ 30.000.000 đồng trở lên.'
-      },
-      {
-        q: 'Câu 6: Nghiệp vụ "Vay ngắn hạn ngân hàng để trả nợ trực tiếp cho người bán 100 triệu đồng" thuộc loại quan hệ đối ứng kế toán nào?',
-        options: ['Loại 1: Tài sản tăng – Tài sản giảm', 'Loại 2: Nguồn vốn tăng – Nguồn vốn giảm', 'Loại 3: Tài sản tăng – Nguồn vốn tăng', 'Loại 4: Tài sản giảm – Nguồn vốn giảm'],
-        correct: 1,
-        explanation: 'Nghiệp vụ làm Vay ngắn hạn (Nợ phải trả) tăng 100tr và Phải trả người bán (Nợ phải trả) giảm 100tr. Đây là quan hệ đối ứng Loại 2: Nguồn vốn tăng – Nguồn vốn giảm, tổng nguồn vốn không đổi.'
-      },
-      {
-        q: 'Câu 7: Kết cấu chung của nhóm tài khoản phản ánh Nợ phải trả (Loại 3) và Vốn chủ sở hữu (Loại 4) là:',
-        options: ['Phát sinh tăng ghi bên Nợ, phát sinh giảm ghi bên Có, số dư bên Nợ', 'Phát sinh tăng ghi bên Có, phát sinh giảm ghi bên Nợ, số dư bên Có', 'Phát sinh tăng ghi bên Có, phát sinh giảm ghi bên Nợ, không có số dư', 'Phát sinh tăng ghi bên Nợ, phát sinh giảm ghi bên Có, không có số dư'],
-        correct: 1,
-        explanation: 'Tài khoản Nguồn vốn (Loại 3 và Loại 4) có kết cấu ngược với Tài khoản Tài sản: Tăng bên Có, Giảm bên Nợ và có số dư cuối kỳ ở bên Có.'
-      },
-      {
-        q: 'Câu 8: Tài khoản 214 (Hao mòn tài sản cố định) có đặc điểm kết cấu như thế nào?',
-        options: ['Là tài khoản Tài sản nên tăng bên Nợ, giảm bên Có', 'Là tài khoản điều chỉnh giảm Tài sản nên tăng bên Có, giảm bên Nợ, dư Có', 'Là tài khoản Chi phí nên không có số dư cuối kỳ', 'Là tài khoản Nguồn vốn chủ sở hữu'],
-        correct: 1,
-        explanation: 'TK 214 thuộc loại tài khoản Tài sản nhưng có công dụng điều chỉnh giảm nguyên giá TSCĐ, do đó kết cấu ngược lại: Tăng ghi bên Có, Giảm ghi bên Nợ và có số dư bên Có (khi lên Bảng CĐKT được ghi số âm bên phần Tài sản).'
-      },
-      {
-        q: 'Câu 9: Nghiệp vụ "Mua nguyên vật liệu nhập kho trị giá 40 triệu đồng, đã thanh toán 15 triệu đồng bằng tiền mặt, số còn lại nợ người bán" được định khoản như thế nào?',
-        options: [
-          'Nợ TK 152: 40tr / Có TK 111: 15tr, Có TK 331: 25tr',
-          'Nợ TK 111: 15tr, Nợ TK 331: 25tr / Có TK 152: 40tr',
-          'Nợ TK 156: 40tr / Có TK 111: 40tr',
-          'Nợ TK 152: 25tr / Có TK 331: 25tr'
-        ],
-        correct: 0,
-        explanation: 'Nguyên vật liệu (TK 152 - Tài sản) tăng 40tr -> Ghi Nợ TK 152: 40tr. Tiền mặt (TK 111 - Tài sản) giảm 15tr -> Ghi Có TK 111: 15tr. Phải trả người bán (TK 331 - Nợ phải trả) tăng 25tr -> Ghi Có TK 331: 25tr.'
-      },
-      {
-        q: 'Câu 10: Cuối kỳ kế toán, để xác định kết quả hoạt động kinh doanh, toàn bộ số phát sinh của các tài khoản Doanh thu (511, 515, 711) và Chi phí (632, 635, 641, 642, 811) được kết chuyển sang tài khoản nào?',
-        options: ['TK 411 – Vốn đầu tư của chủ sở hữu', 'TK 421 – Lợi nhuận sau thuế chưa phân phối', 'TK 911 – Xác định kết quả kinh doanh', 'TK 333 – Thuế và các khoản phải nộp Nhà nước'],
-        correct: 2,
-        explanation: 'Cuối kỳ kế toán thực hiện bút toán khóa sổ kết chuyển toàn bộ doanh thu thuần và chi phí thời kỳ sang TK 911 – Xác định kết quả kinh doanh để so sánh tính lãi/lỗ, sau đó mới kết chuyển lãi/lỗ từ TK 911 sang TK 421.'
-      }
-    ];
-
-    // 6 Textbook Case Study Exercises with Hints & Detailed Step-by-Step Solutions
-    const essayExercises = [
-      {
-        id: 'ex1',
-        badge: 'Bài 1 • Chương 1',
-        title: 'Nhận diện và điều chỉnh các vi phạm nguyên tắc kế toán (Công ty Thiên Thanh)',
-        problem: `Trích một số tình huống liên quan đến Công ty Thiên Thanh đã được xử lý trên Báo cáo tài chính năm 20X1 như sau:
-a) Công ty có một văn phòng làm việc được xây vào năm 20X0 với chi phí thực tế là 1.200.000.000 đồng. Cuối năm 20X1, Công ty báo cáo văn phòng này trên Bảng cân đối kế toán theo giá thị trường là 1.600.000.000 đồng.
-b) Ngày 01/01/20X1, Công ty ký hợp đồng quảng cáo sản phẩm trên truyền hình trong 2 năm (từ 01/01/20X1 đến 31/12/20X2) với tổng số tiền 3.600.000.000 đồng và đã chuyển khoản thanh toán đủ. Kế toán đã tính toàn bộ 3.600.000.000 đồng vào chi phí bán hàng năm 20X1.
-c) Giám đốc Công ty yêu cầu kế toán không cần phân loại tài sản và nợ phải trả thành ngắn hạn và dài hạn vì cho rằng Công ty có thể chỉ hoạt động thêm 15 năm nữa.`,
-        hint: 'Xem xét các nguyên tắc: (a) Giá gốc; (b) Cơ sở dồn tích và Nguyên tắc Phù hợp; (c) Hoạt động liên tục.',
-        solution: `
-          <div class="space-y-3 text-sm text-slate-700">
-            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
-              <p class="font-bold text-brand-800">a) Tình huống văn phòng làm việc:</p>
-              <p>• <strong>Nguyên tắc liên quan:</strong> Nguyên tắc <strong>Giá gốc</strong> (và Hoạt động liên tục).</p>
-              <p>• <strong>Nhận xét:</strong> Cách xử lý của Công ty là <strong>SAI</strong>. Theo nguyên tắc giá gốc, tài sản phải được ghi nhận và trình bày theo chi phí thực tế ban đầu (1.200.000.000 đồng), không tự ý điều chỉnh tăng theo giá thị trường.</p>
-              <p>• <strong>Điều chỉnh:</strong> Ghi giảm giá trị văn phòng xuống đúng nguyên giá 1.200.000.000 đồng (chưa tính hao mòn lũy kế).</p>
-            </div>
-            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
-              <p class="font-bold text-brand-800">b) Tình huống hợp đồng quảng cáo 2 năm:</p>
-              <p>• <strong>Nguyên tắc liên quan:</strong> <strong>Cơ sở dồn tích</strong> và <strong>Nguyên tắc Phù hợp</strong>.</p>
-              <p>• <strong>Nhận xét:</strong> Cách xử lý của Công ty là <strong>SAI</strong>. Hợp đồng quảng cáo mang lại lợi ích kinh tế trong 2 năm (20X1 và 20X2), nên chi phí phải được phân bổ phù hợp cho từng năm.</p>
-              <p>• <strong>Điều chỉnh:</strong> Chi phí bán hàng năm 20X1 chỉ ghi nhận <code>3.600.000.000 / 2 = 1.800.000.000 đồng</code>. Phần còn lại <code>1.800.000.000 đồng</code> ghi nhận là Tài sản (TK 242 – Chi phí trả trước) để phân bổ cho năm 20X2.</p>
-            </div>
-            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
-              <p class="font-bold text-brand-800">c) Tình huống phân loại Tài sản và Nợ phải trả:</p>
-              <p>• <strong>Nguyên tắc liên quan:</strong> Nguyên tắc <strong>Hoạt động liên tục</strong>.</p>
-              <p>• <strong>Nhận xét:</strong> Yêu cầu của Giám đốc là <strong>KHÔNG PHÙ HỢP</strong>. Công ty vẫn dự kiến hoạt động 15 năm nữa (lâu hơn rất nhiều so với chu kỳ kinh doanh 12 tháng), nên vẫn thỏa mãn giả định hoạt động liên tục. Do đó, bắt buộc phải phân loại Tài sản và Nợ phải trả thành Ngắn hạn (&le; 12 tháng) và Dài hạn (&gt; 12 tháng).</p>
-            </div>
-          </div>
-        `
-      },
-      {
-        id: 'ex2',
-        badge: 'Bài 2 • Chương 2',
-        title: 'Phân loại khoản mục & Lập Cân bằng kế toán (Công ty ABC)',
-        problem: `Tại ngày 31/12/20X1, Công ty ABC có số liệu các khoản mục kế toán như sau (ĐVT: nghìn đồng):
-- Tiền mặt: 2.000 | Hàng tồn kho: 7.500 | Phải trả cho người bán: 500
-- Chi phí trả trước: 500 | Vốn đầu tư của chủ sở hữu: 50.000 | Thuế phải nộp Nhà nước: 100
-- Nhà xưởng: 30.000 | Phải trả người lao động: 20 | Quỹ đầu tư phát triển: 1.000
-- Phải thu của khách hàng: 15.000 | Lợi nhuận sau thuế chưa phân phối: 3.380
-Yêu cầu: Phân loại các khoản mục theo 3 yếu tố: Tài sản, Nợ phải trả, Vốn chủ sở hữu và kiểm tra phương trình cân bằng kế toán.`,
-        hint: 'Xếp các khoản mục phản ánh nguồn lực thuộc quyền kiểm soát vào Tài sản; các khoản nghĩa vụ thanh toán vào Nợ phải trả; vốn góp, quỹ và lợi nhuận giữ lại vào Vốn chủ sở hữu.',
-        solution: `
-          <div class="space-y-3 text-sm text-slate-700">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div class="p-3 rounded-lg bg-blue-50/70 border border-blue-200">
-                <div class="font-bold text-brand-900 mb-1.5">1. TÀI SẢN (nghìn đồng)</div>
-                <ul class="text-xs space-y-1">
-                  <li>• Tiền mặt: 2.000</li>
-                  <li>• Phải thu của khách hàng: 15.000</li>
-                  <li>• Hàng tồn kho: 7.500</li>
-                  <li>• Chi phí trả trước: 500</li>
-                  <li>• Nhà xưởng: 30.000</li>
-                </ul>
-                <div class="mt-2 pt-2 border-t border-blue-200 font-bold text-brand-900">Tổng Tài sản = 55.000</div>
-              </div>
-              <div class="p-3 rounded-lg bg-amber-50/70 border border-amber-200">
-                <div class="font-bold text-amber-900 mb-1.5">2. NỢ PHẢI TRẢ (nghìn đồng)</div>
-                <ul class="text-xs space-y-1">
-                  <li>• Phải trả cho người bán: 500</li>
-                  <li>• Thuế phải nộp Nhà nước: 100</li>
-                  <li>• Phải trả người lao động: 20</li>
-                </ul>
-                <div class="mt-2 pt-2 border-t border-amber-200 font-bold text-amber-900">Tổng Nợ phải trả = 620</div>
-              </div>
-              <div class="p-3 rounded-lg bg-emerald-50/70 border border-emerald-200">
-                <div class="font-bold text-emerald-900 mb-1.5">3. VỐN CHỦ SỞ HỮU (nghìn đồng)</div>
-                <ul class="text-xs space-y-1">
-                  <li>• Vốn đầu tư của CSH: 50.000</li>
-                  <li>• Quỹ đầu tư phát triển: 1.000</li>
-                  <li>• LNST chưa phân phối: 3.380</li>
-                </ul>
-                <div class="mt-2 pt-2 border-t border-emerald-200 font-bold text-emerald-900">Tổng Vốn CSH = 54.380</div>
-              </div>
-            </div>
-            <div class="p-3 rounded-lg bg-emeraldCustom-50 border border-emeraldCustom-600/30 font-semibold text-emeraldCustom-700 text-xs sm:text-sm">
-              ✓ Kiểm tra Cân bằng kế toán: Tổng Tài sản (55.000) = Nợ phải trả (620) + Vốn chủ sở hữu (54.380) = 55.000 (nghìn đồng).
-            </div>
-          </div>
-        `
-      },
-      {
-        id: 'ex3',
-        badge: 'Bài 3 • Chương 2',
-        title: 'Phân biệt Chi phí thời kỳ vs Chi phí vốn hóa & Tính lợi nhuận (Công ty Papu)',
-        problem: `Công ty Papu có các khoản mục được tổng hợp trong năm 20X1 như sau (ĐVT: nghìn đồng):
-- Doanh thu bán hàng: 140.000 | Doanh thu hoạt động tài chính: 20.000 | Thu nhập khác: 200
-- Chi phí về giá vốn hàng bán: 80.000 | Chi phí bán hàng: 12.000 | Chi phí quản lý DN: 20.000
-- Chi phí vận chuyển hàng mua về nhập kho: 6.000 | Chi phí bốc vác hàng mua nhập vào kho: 500
-- Chi phí lãi vay: 4.000 | Chi phí khác: 120 | Chi phí thuế TNDN: 12.000
-- Phải thu khách hàng: 33.000 | Hàng tồn kho: 31.000 | Phải trả người bán: 23.000
-Yêu cầu: Xác định tổng doanh thu/thu nhập, tổng chi phí thời kỳ và lợi nhuận sau thuế năm 20X1 của Công ty Papu.`,
-        hint: 'Cẩn thận loại trừ các khoản mục Tài sản/Nợ phải trả (Phải thu KH, Hàng tồn kho, Phải trả NB) và các khoản Chi phí vốn hóa (vận chuyển, bốc vác hàng mua nhập kho đã tính vào giá trị hàng tồn kho).',
-        solution: `
-          <div class="space-y-2.5 text-sm text-slate-700">
-            <p>• <strong>Lưu ý loại trừ:</strong> Phải thu KH (33.000), Hàng tồn kho (31.000) là <em>Tài sản</em>; Phải trả người bán (23.000) là <em>Nợ phải trả</em>. Chi phí vận chuyển hàng mua về nhập kho (6.000) và bốc vác nhập kho (500) là <strong>chi phí vốn hóa</strong> (tính vào giá gốc hàng tồn kho), không tính vào chi phí thời kỳ.</p>
-            <p>• <strong>Tổng Doanh thu & Thu nhập khác:</strong> <code>140.000 + 20.000 + 200 = 160.200 (nghìn đồng)</code>.</p>
-            <p>• <strong>Tổng Chi phí thời kỳ (kể cả thuế TNDN):</strong><br/>
-              <code>Giá vốn (80.000) + CP bán hàng (12.000) + CP QLDN (20.000) + CP lãi vay (4.000) + CP khác (120) + CP thuế TNDN (12.000) = 128.120 (nghìn đồng)</code>.</p>
-            <p class="p-3 rounded-lg bg-emeraldCustom-50 border border-emeraldCustom-600/30 font-bold text-emeraldCustom-700">
-              ✓ Lợi nhuận sau thuế năm 20X1 = 160.200 - 128.120 = 32.080 (nghìn đồng).
-            </p>
-          </div>
-        `
-      },
-      {
-        id: 'ex4',
-        badge: 'Bài 4 • Chương 2 & 3',
-        title: 'Phân tích 4 loại quan hệ đối ứng kế toán (Công ty Nam An)',
-        problem: `Trong tháng 01/20X1, Công ty Nam An có các nghiệp vụ kinh tế phát sinh (ĐVT: nghìn đồng):
-a) Khách hàng trả tiền còn nợ cho Công ty bằng chuyển khoản qua ngân hàng: 150.000.
-b) Chuyển tiền gửi ngân hàng trả nợ vay ngân hàng: 80.000.
-c) Chủ sở hữu bổ sung vốn bằng một phương tiện vận tải trị giá 750.000.
-d) Vay ngân hàng trả nợ trực tiếp cho người bán: 60.000.
-e) Mua nguyên vật liệu nhập kho, chưa thanh toán cho người bán: 62.000.
-f) Chủ sở hữu rút bớt vốn 100.000 bằng tiền gửi ngân hàng.
-Yêu cầu: Phân tích sự biến động từng đối tượng và xếp từng nghiệp vụ vào 4 loại quan hệ đối ứng kế toán.`,
-        hint: 'Xác định 2 đối tượng bị ảnh hưởng trong mỗi nghiệp vụ thuộc Tài sản (TS) hay Nguồn vốn (NV), tăng hay giảm để phân loại (Loại 1: TS↑ TS↓; Loại 2: NV↑ NV↓; Loại 3: TS↑ NV↑; Loại 4: TS↓ NV↓).',
-        solution: `
-          <div class="space-y-2 text-xs sm:text-sm text-slate-700">
-            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>a)</strong> Tiền gửi ngân hàng (TS) tăng +150.000; Phải thu khách hàng (TS) giảm -150.000 &rarr; <span class="font-bold text-blue-700">Loại 1 (TS↑ - TS↓)</span>.</div>
-            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>b)</strong> Tiền gửi ngân hàng (TS) giảm -80.000; Vay ngân hàng (NV) giảm -80.000 &rarr; <span class="font-bold text-rose-700">Loại 4 (TS↓ - NV↓)</span>.</div>
-            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>c)</strong> TSCĐ hữu hình (TS) tăng +750.000; Vốn đầu tư của CSH (NV) tăng +750.000 &rarr; <span class="font-bold text-emerald-700">Loại 3 (TS↑ - NV↑)</span>.</div>
-            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>d)</strong> Vay ngân hàng (NV) tăng +60.000; Phải trả người bán (NV) giảm -60.000 &rarr; <span class="font-bold text-amber-700">Loại 2 (NV↑ - NV↓)</span>.</div>
-            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>e)</strong> Nguyên liệu, vật liệu (TS) tăng +62.000; Phải trả người bán (NV) tăng +62.000 &rarr; <span class="font-bold text-emerald-700">Loại 3 (TS↑ - NV↑)</span>.</div>
-            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>f)</strong> Tiền gửi ngân hàng (TS) giảm -100.000; Vốn đầu tư của CSH (NV) giảm -100.000 &rarr; <span class="font-bold text-rose-700">Loại 4 (TS↓ - NV↓)</span>.</div>
-          </div>
-        `
-      },
-      {
-        id: 'ex5',
-        badge: 'Bài 5 • Chương 3 & 4',
-        title: 'Định khoản các nghiệp vụ kinh tế cơ bản theo Thông tư 200 (Công ty SHB)',
-        problem: `Định khoản các nghiệp vụ kinh tế phát sinh trong kỳ tại Công ty SHB (ĐVT: nghìn đồng):
-1. Vay ngân hàng mua một thiết bị sản xuất đưa vào sử dụng ngay: 250.000.
-2. Rút tiền gửi ngân hàng nhập quỹ tiền mặt: 50.000.
-3. Trả lương còn nợ người lao động kỳ trước bằng tiền mặt: 13.000.
-4. Khách hàng trả nợ cho Công ty qua tiền gửi ngân hàng: 60.000.
-5. Mua nguyên vật liệu nhập kho trị giá 70.000, chưa trả tiền người bán.
-6. Xuất kho hàng hóa bán trực tiếp cho khách hàng, giá vốn xuất kho 45.000, giá bán 75.000. Khách hàng đã thanh toán bằng chuyển khoản ngân hàng.`,
-        hint: 'Lưu ý nghiệp vụ 6 (Bán hàng) luôn có 2 bút toán đi kèm: Bút toán 1 ghi nhận Giá vốn hàng bán (TK 632 / TK 156) và Bút toán 2 ghi nhận Doanh thu bán hàng (TK 112 / TK 511).',
-        solution: `
-          <div class="space-y-2.5 text-xs sm:text-sm font-mono bg-slate-50 p-4 rounded-xl border border-slate-200 text-slate-800">
-            <div>
-              <span class="font-sans font-bold text-brand-800">1. Vay ngân hàng mua thiết bị sản xuất:</span><br/>
-              Nợ TK 211 (TSCĐ hữu hình): 250.000<br/>
-              <span class="pl-6">Có TK 341 (Vay và nợ thuê tài chính): 250.000</span>
-            </div>
-            <div>
-              <span class="font-sans font-bold text-brand-800">2. Rút TGNH nhập quỹ tiền mặt:</span><br/>
-              Nợ TK 111 (Tiền mặt): 50.000<br/>
-              <span class="pl-6">Có TK 112 (Tiền gửi ngân hàng): 50.000</span>
-            </div>
-            <div>
-              <span class="font-sans font-bold text-brand-800">3. Trả lương còn nợ người lao động bằng tiền mặt:</span><br/>
-              Nợ TK 334 (Phải trả người lao động): 13.000<br/>
-              <span class="pl-6">Có TK 111 (Tiền mặt): 13.000</span>
-            </div>
-            <div>
-              <span class="font-sans font-bold text-brand-800">4. Khách hàng trả nợ qua chuyển khoản:</span><br/>
-              Nợ TK 112 (Tiền gửi ngân hàng): 60.000<br/>
-              <span class="pl-6">Có TK 131 (Phải thu của khách hàng): 60.000</span>
-            </div>
-            <div>
-              <span class="font-sans font-bold text-brand-800">5. Mua NVL nhập kho chưa trả tiền người bán:</span><br/>
-              Nợ TK 152 (Nguyên liệu, vật liệu): 70.000<br/>
-              <span class="pl-6">Có TK 331 (Phải trả cho người bán): 70.000</span>
-            </div>
-            <div>
-              <span class="font-sans font-bold text-emeraldCustom-700">6. Bán hàng hóa trực tiếp thu chuyển khoản (2 bút toán):</span><br/>
-              <em>a) Ghi nhận giá vốn hàng xuất kho:</em><br/>
-              Nợ TK 632 (Giá vốn hàng bán): 45.000<br/>
-              <span class="pl-6">Có TK 156 (Hàng hóa): 45.000</span><br/>
-              <em>b) Ghi nhận doanh thu bán hàng:</em><br/>
-              Nợ TK 112 (Tiền gửi ngân hàng): 75.000<br/>
-              <span class="pl-6">Có TK 511 (Doanh thu bán hàng & CCDV): 75.000</span>
-            </div>
-          </div>
-        `
-      },
-      {
-        id: 'ex6',
-        badge: 'Bài 6 • Chương 4 & 6',
-        title: 'Tính Nguyên giá TSCĐ, Giá trị còn lại & Phân bổ chi phí cuối kỳ (Công ty Oban)',
-        problem: `Công ty thương mại Oban có kỳ kế toán là tháng. Trong tháng 7/20X1 phát sinh các nghiệp vụ:
-1. Ngày 01/07: Chuyển khoản thanh toán tiền thuê cửa hàng cho 12 tháng là 120.000.000 đồng (hợp đồng có hiệu lực từ 01/07/20X1).
-2. Ngày 15/07: Xuất kho công cụ, dụng cụ trị giá 20.000.000 đồng dùng cho bộ phận bán hàng, ước tính sử dụng trong 4 tháng (tính tròn từ tháng 7).
-3. Ngày 31/07: Trích khấu hao TSCĐ hữu hình của bộ phận bán hàng tháng 7 là 5.000.000 đồng (biết nguyên giá TSCĐ là 300.000.000 đồng, hao mòn lũy kế đầu tháng 7 là 45.000.000 đồng).
-Yêu cầu: Định khoản lúc phát sinh và bút toán điều chỉnh cuối tháng 7; tính tổng chi phí bán hàng tháng 7 và giá trị còn lại của TSCĐ tại ngày 31/07.`,
-        hint: 'Các khoản chi phí liên quan nhiều kỳ (tiền thuê 12 tháng, CCDC dùng 4 tháng) ghi nhận ban đầu vào TK 242 (Chi phí trả trước), cuối tháng phân bổ 1 tháng vào TK 641 (Chi phí bán hàng). Giá trị còn lại TSCĐ = Nguyên giá - Hao mòn lũy kế cuối kỳ.',
-        solution: `
-          <div class="space-y-3 text-xs sm:text-sm text-slate-700">
-            <div class="font-mono bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2">
-              <div>
-                <span class="font-sans font-bold text-brand-800">1. Thuê cửa hàng 12 tháng (120 trđ):</span><br/>
-                • Ngày 01/07 (Chi tiền): Nợ TK 242: 120.000.000 / Có TK 112: 120.000.000<br/>
-                • Ngày 31/07 (Điều chỉnh phân bổ 1 tháng = 120tr / 12):<br/>
-                Nợ TK 641 (Chi phí bán hàng): 10.000.000<br/>
-                <span class="pl-6">Có TK 242 (Chi phí trả trước): 10.000.000</span>
-              </div>
-              <div>
-                <span class="font-sans font-bold text-brand-800">2. Xuất CCDC dùng 4 tháng (20 trđ):</span><br/>
-                • Ngày 15/07 (Xuất kho): Nợ TK 242: 20.000.000 / Có TK 153: 20.000.000<br/>
-                • Ngày 31/07 (Điều chỉnh phân bổ 1 tháng = 20tr / 4):<br/>
-                Nợ TK 641 (Chi phí bán hàng): 5.000.000<br/>
-                <span class="pl-6">Có TK 242 (Chi phí trả trước): 5.000.000</span>
-              </div>
-              <div>
-                <span class="font-sans font-bold text-brand-800">3. Trích khấu hao TSCĐ bộ phận bán hàng tháng 7:</span><br/>
-                Nợ TK 641 (Chi phí bán hàng): 5.000.000<br/>
-                <span class="pl-6">Có TK 214 (Hao mòn TSCĐ): 5.000.000</span>
-              </div>
-            </div>
-            <div class="p-3 rounded-lg bg-emeraldCustom-50 border border-emeraldCustom-600/30 space-y-1">
-              <p class="font-bold text-emeraldCustom-700">✓ Tổng Chi phí bán hàng (TK 641) tháng 7/20X1 = 10.000.000 + 5.000.000 + 5.000.000 = 20.000.000 đồng.</p>
-              <p class="font-bold text-brand-900">✓ Giá trị còn lại TSCĐ tại 31/07 = Nguyên giá (300.000.000) - Hao mòn lũy kế cuối tháng (45.000.000 + 5.000.000) = 250.000.000 đồng.</p>
-            </div>
-          </div>
-        `
-      }
-    ];
-
-    // =========================================================================
-    // 2. NAVIGATION & PROGRESS TRACKING
-    // =========================================================================
-    const visitedTabs = new Set(['tab-1']);
-
-    function switchTab(tabId) {
-      // Hide all tabs
-      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-      // Show target tab
-      const target = document.getElementById(tabId);
-      if (target) {
-        target.classList.remove('hidden');
-      }
-
-      // Update sidebar styling
-      document.querySelectorAll('.nav-item').forEach(btn => {
-        const isSelected = btn.getAttribute('data-tab') === tabId;
-        const badge = btn.querySelector('span');
-        if (isSelected) {
-          btn.className = 'nav-item w-full flex items-start gap-3 p-3 rounded-xl text-left transition bg-brand-50 text-brand-800 font-semibold border border-brand-200/70';
-          badge.className = 'w-6 h-6 rounded-lg bg-brand-700 text-white text-xs flex items-center justify-center shrink-0 mt-0.5 font-bold';
-        } else {
-          btn.className = 'nav-item w-full flex items-start gap-3 p-3 rounded-xl text-left transition text-slate-600 hover:bg-slate-100 font-medium';
-          badge.className = 'w-6 h-6 rounded-lg bg-slate-200 text-slate-700 text-xs flex items-center justify-center shrink-0 mt-0.5 font-bold';
-        }
-      });
-
-      // Track progress
-      visitedTabs.add(tabId);
-      const percent = Math.round((visitedTabs.size / 5) * 100);
-      document.getElementById('progress-text').textContent = `${visitedTabs.size}/5 Chương (${percent}%)`;
-      document.getElementById('progress-bar').style.width = `${percent}%`;
-
-      // Close mobile sidebar if open
-      closeMobileSidebar();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // Mobile Sidebar Controls
-    const sidebar = document.getElementById('sidebar');
-    const overlay = document.getElementById('sidebar-overlay');
-    function openMobileSidebar() {
-      sidebar.classList.remove('-translate-x-full');
-      overlay.classList.remove('hidden');
-    }
-    function closeMobileSidebar() {
-      sidebar.classList.add('-translate-x-full');
-      overlay.classList.add('hidden');
-    }
-    document.getElementById('mobile-menu-btn').addEventListener('click', openMobileSidebar);
-    document.getElementById('close-sidebar-btn').addEventListener('click', closeMobileSidebar);
-    overlay.addEventListener('click', closeMobileSidebar);
-
-    document.querySelectorAll('.nav-item').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
-    });
-
-    // =========================================================================
-    // 3. TAB 1 RENDERING: PRINCIPLES
-    // =========================================================================
-    function renderPrinciples() {
-      const grid = document.getElementById('principles-grid');
-      grid.innerHTML = principlesData.map(p => `
-        <div class="rounded-xl border border-slate-200 bg-white p-5 hover:border-brand-300 transition shadow-2xs flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <h4 class="font-bold text-slate-900 text-base">${p.title}</h4>
-              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-brand-50 text-brand-700 shrink-0">${p.tag}</span>
-            </div>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${p.summary}</p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100">
-            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200/70 text-xs">
-              <span class="font-bold text-emeraldCustom-700 block mb-1">💡 ${p.exampleTitle}</span>
-              <span class="text-slate-700 leading-relaxed">${p.exampleText}</span>
-            </div>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    // =========================================================================
-    // 4. TAB 2 INTERACTIVE SANDBOX: CÔNG TY ANAM
-    // =========================================================================
-    let anamState = {
-      cash: 0,
-      bank: 8000,
-      inv: 0,
-      fa: 12000,
-      ap: 0,
-      loan: 0,
-      cap: 20000,
-      rev: 0,
-      exp: 0,
-      completedIds: new Set()
-    };
-
-    function formatNum(num) {
-      return Number(num).toLocaleString('vi-VN');
-    }
-
-    function updateAnamUI(feedbackHtml = null) {
-      const tsnh = anamState.cash + anamState.bank + anamState.inv;
-      const tsdh = anamState.fa;
-      const totalAssets = tsnh + tsdh;
-      const totalLiabilities = anamState.ap + anamState.loan;
-      const netProfit = anamState.rev - anamState.exp;
-
-      document.getElementById('eq-total-assets').textContent = formatNum(totalAssets);
-      document.getElementById('eq-assets-breakdown').textContent = `TSNH: ${formatNum(tsnh)} | TSDH: ${formatNum(tsdh)}`;
-      document.getElementById('eq-liabilities').textContent = formatNum(totalLiabilities);
-      document.getElementById('eq-equity').textContent = formatNum(anamState.cap);
-      document.getElementById('eq-profit').textContent = (netProfit >= 0 ? '+' : '') + formatNum(netProfit);
-      document.getElementById('eq-rev-exp').textContent = `DT: ${formatNum(anamState.rev)} - CP: ${formatNum(anamState.exp)}`;
-
-      document.getElementById('acc-cash').textContent = formatNum(anamState.cash);
-      document.getElementById('acc-bank').textContent = formatNum(anamState.bank);
-      document.getElementById('acc-inv').textContent = formatNum(anamState.inv);
-      document.getElementById('acc-fa').textContent = formatNum(anamState.fa);
-      document.getElementById('acc-ap').textContent = formatNum(anamState.ap);
-      document.getElementById('acc-loan').textContent = formatNum(anamState.loan);
-      document.getElementById('acc-cap').textContent = formatNum(anamState.cap);
-      document.getElementById('acc-net').textContent = formatNum(netProfit);
-
-      if (feedbackHtml) {
-        document.getElementById('anam-feedback').innerHTML = feedbackHtml;
-      }
-
-      // Render preset buttons
-      const container = document.getElementById('anam-tx-buttons');
-      container.innerHTML = anamPresetTransactions.map(tx => {
-        const done = anamState.completedIds.has(tx.id);
-        return `
-          <button onclick="executePresetAnam(${tx.id})" class="w-full text-left p-3 rounded-xl border transition flex items-center justify-between gap-3 ${done ? 'bg-emeraldCustom-50/70 border-emeraldCustom-600/40 text-slate-800' : 'bg-white border-slate-200 hover:border-brand-400 hover:bg-brand-50/30 text-slate-700'}">
-            <span class="text-xs font-medium leading-snug">${tx.label}</span>
-            <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg shrink-0 ${done ? 'bg-emeraldCustom-600 text-white' : 'bg-brand-100 text-brand-800'}">
-              ${done ? '✓ Đã chạy' : 'Thực hiện'}
-            </span>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function executePresetAnam(id) {
-      const tx = anamPresetTransactions.find(t => t.id === id);
-      if (!tx) return;
-      tx.apply(anamState);
-      anamState.completedIds.add(id);
-      updateAnamUI(`
-        <div class="font-bold text-brand-900 mb-1">${tx.type}</div>
-        <div>${tx.analysis}</div>
-      `);
-    }
-
-    function runCustomAnamTx() {
-      const type = document.getElementById('custom-anam-type').value;
-      const amount = parseFloat(document.getElementById('custom-anam-amount').value);
-      if (isNaN(amount) || amount <= 0) return;
-
-      let msg = '';
-      if (type === 'buy_inv_cash') {
-        anamState.inv += amount;
-        anamState.cash -= amount;
-        msg = `<div class="font-bold text-brand-900 mb-1">Loại 1: Tài sản tăng – Tài sản giảm</div><div>Hàng hóa tăng +${formatNum(amount)} trđ và Tiền mặt giảm -${formatNum(amount)} trđ. Tổng Tài sản không đổi.</div>`;
-      } else if (type === 'borrow_bank') {
-        anamState.bank += amount;
-        anamState.loan += amount;
-        msg = `<div class="font-bold text-brand-900 mb-1">Loại 3: Tài sản tăng – Nguồn vốn tăng</div><div>Tiền gửi ngân hàng tăng +${formatNum(amount)} trđ và Vay ngân hàng tăng +${formatNum(amount)} trđ.</div>`;
-      } else if (type === 'pay_loan_bank') {
-        anamState.bank -= amount;
-        anamState.loan -= amount;
-        msg = `<div class="font-bold text-brand-900 mb-1">Loại 4: Tài sản giảm – Nguồn vốn giảm</div><div>Tiền gửi ngân hàng giảm -${formatNum(amount)} trđ và Nợ vay giảm -${formatNum(amount)} trđ.</div>`;
-      } else if (type === 'sell_service_bank') {
-        anamState.bank += amount;
-        anamState.rev += amount;
-        msg = `<div class="font-bold text-brand-900 mb-1">Loại 3: Tài sản tăng – Nguồn vốn tăng (qua Doanh thu)</div><div>TGNH tăng +${formatNum(amount)} trđ và Doanh thu tăng +${formatNum(amount)} trđ.</div>`;
-      } else if (type === 'expense_cash') {
-        anamState.cash -= amount;
-        anamState.exp += amount;
-        msg = `<div class="font-bold text-brand-900 mb-1">Loại 4: Tài sản giảm – Nguồn vốn giảm (qua Chi phí)</div><div>Tiền mặt giảm -${formatNum(amount)} trđ và Chi phí tăng +${formatNum(amount)} trđ (làm giảm lợi nhuận).</div>`;
-      }
-      updateAnamUI(msg);
-    }
-
-    function resetAnamSimulation() {
-      anamState = {
-        cash: 0, bank: 8000, inv: 0, fa: 12000,
-        ap: 0, loan: 0, cap: 20000, rev: 0, exp: 0,
-        completedIds: new Set()
+<body>
+<header class="hero">
+  <h1>📒 Kế toán cơ bản cho người mới</h1>
+  <p>Hiểu kế toán từ con số 0: khái niệm, phương trình kế toán, tài khoản &amp; ghi kép — kèm ví dụ dễ hiểu và bài tập có lời giải.</p>
+</header>
+<nav>
+  <a href="#s1">1. Kế toán là gì</a><a href="#s2">2. Năm yếu tố</a><a href="#s3">3. Phương trình</a><a href="#s4">4. Tài khoản &amp; ghi kép</a><a href="#s5">5. Quy trình</a><a href="#s6">6. Bài tập</a><a href="#s7">7. Trắc nghiệm</a>
+</nav>
+<main>
+
+<section id="s1">
+<h2><span class="n">1</span>Kế toán là gì?</h2>
+<p><b>Kế toán</b> là công việc <b>thu thập, ghi chép, phân loại, tổng hợp</b> các hoạt động kinh tế của một đơn vị thành <b>thông tin bằng số liệu</b>, giúp những người liên quan ra quyết định.</p>
+<div class="grid">
+  <div class="item"><b>👤 Chủ doanh nghiệp, nhà quản lý</b><small>Xem kinh doanh lời hay lỗ, nên mở rộng hay cắt giảm.</small></div>
+  <div class="item"><b>🏦 Ngân hàng, nhà đầu tư</b><small>Đánh giá khả năng trả nợ, có nên cho vay hoặc góp vốn.</small></div>
+  <div class="item"><b>🏛️ Cơ quan thuế, nhà nước</b><small>Kiểm tra nghĩa vụ thuế, quản lý kinh tế.</small></div>
+  <div class="item"><b>👷 Nhân viên, nhà cung cấp</b><small>Xem doanh nghiệp có ổn định, có khả năng thanh toán không.</small></div>
+</div>
+<h3>Hai loại kế toán chính</h3>
+<ul>
+  <li><b>Kế toán tài chính:</b> lập báo cáo cho <i>bên ngoài</i> (thuế, ngân hàng, nhà đầu tư), tuân theo chuẩn mực và quy định.</li>
+  <li><b>Kế toán quản trị:</b> cung cấp thông tin cho <i>nội bộ</i> (giá thành, ngân sách, phân tích chi phí), linh hoạt theo nhu cầu quản lý.</li>
+</ul>
+<div class="box tip"><b>💡 Hai nguyên tắc nền tảng</b><br>
+<b>Hoạt động liên tục:</b> giả định doanh nghiệp sẽ còn hoạt động lâu dài.<br>
+<b>Giá gốc:</b> tài sản ghi theo số tiền thực tế bỏ ra khi mua, không theo giá thị trường biến động.<br>
+<b>Phù hợp:</b> doanh thu và chi phí tạo ra doanh thu đó phải ghi vào cùng kỳ.</div>
+</section>
+
+<section id="s2">
+<h2><span class="n">2</span>Năm yếu tố của đối tượng kế toán</h2>
+<p>Mọi số liệu kế toán đều quy về 5 nhóm sau. Hãy học thuộc, vì phần sau đều dùng đến.</p>
+<div class="grid">
+  <div class="item"><b>Tài sản</b>Những gì doanh nghiệp <u>sở hữu hoặc kiểm soát</u>, có giá trị và mang lại lợi ích trong tương lai.<small>VD: tiền mặt, hàng tồn kho, máy móc, nhà xưởng, tiền khách còn nợ.</small></div>
+  <div class="item"><b>Nợ phải trả</b>Nghĩa vụ phải trả cho <u>bên ngoài</u>.<small>VD: vay ngân hàng, tiền còn nợ nhà cung cấp, lương chưa trả, thuế phải nộp.</small></div>
+  <div class="item"><b>Vốn chủ sở hữu</b>Phần của <u>chủ sở hữu</u> trong tài sản, bằng tài sản trừ nợ.<small>VD: vốn góp, lợi nhuận giữ lại.</small></div>
+  <div class="item"><b>Doanh thu</b>Lợi ích kinh tế thu được từ bán hàng, cung cấp dịch vụ.<small>VD: tiền bán 100 sản phẩm, phí dịch vụ.</small></div>
+  <div class="item"><b>Chi phí</b>Phần giá trị đã bỏ ra để tạo doanh thu.<small>VD: giá vốn hàng bán, lương nhân viên, tiền điện, tiền thuê nhà.</small></div>
+</div>
+<div class="eq">Lợi nhuận = Doanh thu − Chi phí</div>
+<div class="box ex"><b>📌 Ví dụ:</b> Cửa hàng của An tháng này bán được 80 triệu, chi phí (hàng bán, lương, điện, thuê mặt bằng) là 62 triệu. Lợi nhuận = 80 − 62 = <b>18 triệu</b>.</div>
+</section>
+
+<section id="s3">
+<h2><span class="n">3</span>Phương trình kế toán</h2>
+<div class="eq">Tài sản = Nợ phải trả + Vốn chủ sở hữu</div>
+<p>Ý nghĩa: mọi tài sản đều được hình thành từ <b>vay mượn bên ngoài</b> (nợ) hoặc <b>tiền của chủ</b> (vốn). Vế trái luôn bằng vế phải, dù phát sinh bất kỳ nghiệp vụ nào.</p>
+<h3>Ví dụ: tiệm trà sữa của Lan</h3>
+<div class="scroll"><table>
+<tr><th>Nghiệp vụ</th><th>Tài sản</th><th>Nợ phải trả</th><th>Vốn CSH</th></tr>
+<tr><td>Ban đầu: Lan góp 100 triệu tiền mặt</td><td class="r">+100</td><td class="r">0</td><td class="r">+100</td></tr>
+<tr><td>Vay ngân hàng 50 triệu (nhận tiền mặt)</td><td class="r">+50</td><td class="r">+50</td><td class="r">0</td></tr>
+<tr><td>Mua nguyên liệu 20 triệu bằng tiền mặt</td><td class="r">+20 −20</td><td class="r">0</td><td class="r">0</td></tr>
+<tr><td>Mua thiết bị 30 triệu, chưa trả tiền</td><td class="r">+30</td><td class="r">+30</td><td class="r">0</td></tr>
+<tr><th>Cộng</th><th class="r">180</th><th class="r">80</th><th class="r">100</th></tr>
+</table></div>
+<p>Kiểm tra: 180 = 80 + 100 ✔️</p>
+<h3>4 dạng nghiệp vụ ảnh hưởng tới phương trình</h3>
+<div class="grid">
+  <div class="item"><b>Dạng 1</b>Tài sản ↑, Nguồn vốn ↑<small>Vay tiền, nhận góp vốn.</small></div>
+  <div class="item"><b>Dạng 2</b>Tài sản ↓, Nguồn vốn ↓<small>Trả nợ bằng tiền.</small></div>
+  <div class="item"><b>Dạng 3</b>Tài sản này ↑, tài sản kia ↓<small>Rút tiền mua hàng.</small></div>
+  <div class="item"><b>Dạng 4</b>Nguồn vốn này ↑, nguồn vốn kia ↓<small>Vay mới để trả nợ cũ.</small></div>
+</div>
+</section>
+
+<section id="s4">
+<h2><span class="n">4</span>Tài khoản và ghi kép</h2>
+<p><b>Tài khoản</b> là “trang sổ” riêng cho từng đối tượng (tiền mặt, phải trả người bán…). Hình dạng đơn giản là chữ T: bên trái là <b>Nợ</b>, bên phải là <b>Có</b>.</p>
+<div class="t"><div>NỢ<small>bên trái</small></div><div>CÓ<small>bên phải</small></div></div>
+<p>⚠️ “Nợ” và “Có” chỉ là <b>vị trí trái và phải</b>, không có nghĩa là đang nợ hay đang có tiền.</p>
+<h3>Quy tắc tăng giảm</h3>
+<div class="scroll"><table>
+<tr><th>Loại tài khoản</th><th>Tăng ghi</th><th>Giảm ghi</th></tr>
+<tr><td>Tài sản, Chi phí</td><td><b>Nợ</b></td><td><b>Có</b></td></tr>
+<tr><td>Nợ phải trả, Vốn chủ sở hữu, Doanh thu</td><td><b>Có</b></td><td><b>Nợ</b></td></tr>
+</table></div>
+<div class="box tip"><b>💡 Mẹo nhớ:</b> “Tài sản và Chi phí” đứng cùng phía với <b>Nợ</b>. Còn lại đứng với <b>Có</b>.</div>
+<h3>Ghi kép</h3>
+<p>Mỗi nghiệp vụ được ghi <b>ít nhất vào hai tài khoản</b>: ghi Nợ tài khoản này và ghi Có tài khoản kia, với <b>tổng số tiền Nợ = tổng số tiền Có</b>. Việc xác định “Nợ TK nào / Có TK nào / bao nhiêu tiền” gọi là <b>định khoản</b>.</p>
+<h3>Quy trình 3 bước định khoản</h3>
+<ol><li>Nghiệp vụ liên quan những tài khoản nào? Thuộc loại nào?</li><li>Mỗi tài khoản tăng hay giảm?</li><li>Áp quy tắc để chọn bên Nợ hay Có, rồi kiểm tra Nợ = Có.</li></ol>
+<h3>Ví dụ có lời giải</h3>
+<div class="scroll"><table>
+<tr><th>Nghiệp vụ</th><th>Phân tích</th><th>Định khoản</th></tr>
+<tr><td>① Chủ góp vốn 100 triệu bằng tiền mặt</td><td>Tiền mặt (TS) ↑; Vốn góp (VCSH) ↑</td><td>Nợ Tiền mặt 100<br>&nbsp;&nbsp;Có Vốn góp 100</td></tr>
+<tr><td>② Mua hàng 30 triệu, trả bằng tiền gửi ngân hàng</td><td>Hàng hóa (TS) ↑; Tiền gửi (TS) ↓</td><td>Nợ Hàng hóa 30<br>&nbsp;&nbsp;Có Tiền gửi NH 30</td></tr>
+<tr><td>③ Mua hàng 20 triệu, chưa trả tiền</td><td>Hàng hóa (TS) ↑; Phải trả người bán (Nợ) ↑</td><td>Nợ Hàng hóa 20<br>&nbsp;&nbsp;Có Phải trả người bán 20</td></tr>
+<tr><td>④ Bán hàng thu tiền mặt 50 triệu</td><td>Tiền mặt (TS) ↑; Doanh thu ↑</td><td>Nợ Tiền mặt 50<br>&nbsp;&nbsp;Có Doanh thu 50</td></tr>
+<tr><td>⑤ Trả lương nhân viên 10 triệu bằng tiền mặt</td><td>Chi phí lương ↑; Tiền mặt (TS) ↓</td><td>Nợ Chi phí lương 10<br>&nbsp;&nbsp;Có Tiền mặt 10</td></tr>
+</table></div>
+<p>Số dư tiền mặt sau ①, ④, ⑤: 100 + 50 − 10 = <b>140 triệu</b>.</p>
+</section>
+
+<section id="s5">
+<h2><span class="n">5</span>Quy trình kế toán</h2>
+<div class="grid">
+  <div class="item"><b>① Chứng từ</b><small>Hóa đơn, phiếu thu, phiếu chi chứng minh nghiệp vụ đã xảy ra.</small></div>
+  <div class="item"><b>② Ghi sổ</b><small>Định khoản và ghi vào sổ nhật ký, sổ cái.</small></div>
+  <div class="item"><b>③ Cộng sổ</b><small>Tính tổng phát sinh và số dư từng tài khoản cuối kỳ.</small></div>
+  <div class="item"><b>④ Báo cáo</b><small>Lập báo cáo tài chính: bảng cân đối kế toán, báo cáo kết quả kinh doanh.</small></div>
+</div>
+<div class="box tip"><b>Công thức số dư tài khoản:</b><br>Số dư cuối kỳ = Số dư đầu kỳ + Phát sinh tăng − Phát sinh giảm</div>
+</section>
+
+<section id="s6">
+<h2><span class="n">6</span>Bài tập có lời giải</h2>
+<p>Hãy tự làm trước, rồi bấm vào từng bài để đối chiếu.</p>
+
+<h3>Bài 1. Phân loại (đơn vị: triệu đồng)</h3>
+<p>Phân loại các khoản sau vào Tài sản, Nợ phải trả hay Vốn chủ sở hữu, rồi kiểm tra phương trình kế toán: tiền mặt 50; vay ngân hàng 80; hàng tồn kho 120; vốn góp của chủ 200; phải trả người bán 30; máy móc thiết bị 140.</p>
+<details><summary>Đáp án bài 1</summary><div class="sol">
+<p><b>Tài sản:</b> tiền mặt 50, hàng tồn kho 120, máy móc 140 → tổng <b>310</b>.<br>
+<b>Nợ phải trả:</b> vay ngân hàng 80, phải trả người bán 30 → tổng <b>110</b>.<br>
+<b>Vốn chủ sở hữu:</b> vốn góp 200.</p>
+<p>Kiểm tra: 310 = 110 + 200 ✔️</p></div></details>
+
+<h3>Bài 2. Tìm số còn thiếu</h3>
+<p>Cuối năm, công ty có tài sản 500 triệu, nợ phải trả 180 triệu. Vốn chủ sở hữu là bao nhiêu? Nếu đầu năm vốn chủ sở hữu là 270 triệu và chủ không góp thêm hay rút vốn, lợi nhuận năm là bao nhiêu?</p>
+<details><summary>Đáp án bài 2</summary><div class="sol">
+<p>Vốn chủ sở hữu = 500 − 180 = <b>320 triệu</b>.<br>
+Vốn tăng thêm = 320 − 270 = <b>50 triệu</b>, đây chính là lợi nhuận năm (vì không có góp hay rút vốn).</p></div></details>
+
+<h3>Bài 3. Ảnh hưởng của nghiệp vụ</h3>
+<p>Nghiệp vụ nào sau đây thuộc dạng nào trong 4 dạng ở mục 3?<br>
+a) Rút tiền gửi ngân hàng về nhập quỹ tiền mặt 20 triệu.<br>
+b) Vay ngân hàng 100 triệu, nhận bằng tiền gửi.<br>
+c) Dùng tiền mặt trả nợ nhà cung cấp 15 triệu.<br>
+d) Vay ngân hàng 40 triệu để trả thẳng cho nhà cung cấp.</p>
+<details><summary>Đáp án bài 3</summary><div class="sol">
+<p>a) <b>Dạng 3</b>: tiền gửi ↓, tiền mặt ↑ (tổng tài sản không đổi).<br>
+b) <b>Dạng 1</b>: tiền gửi ↑ và vay ngân hàng ↑.<br>
+c) <b>Dạng 2</b>: tiền mặt ↓ và phải trả người bán ↓.<br>
+d) <b>Dạng 4</b>: vay ngân hàng ↑, phải trả người bán ↓ (tổng nguồn vốn không đổi).</p></div></details>
+
+<h3>Bài 4. Định khoản</h3>
+<p>Định khoản các nghiệp vụ của cửa hàng văn phòng phẩm (triệu đồng):<br>
+① Chủ đầu tư góp vốn bằng tiền gửi ngân hàng 200.<br>
+② Mua kệ trưng bày 25, thanh toán bằng tiền mặt.<br>
+③ Nhập hàng 60, chưa trả tiền nhà cung cấp.<br>
+④ Trả trước một nửa nợ ở nghiệp vụ ③ bằng tiền gửi ngân hàng.<br>
+⑤ Trả tiền thuê cửa hàng tháng này 8 bằng tiền mặt.<br>
+⑥ Bán hàng thu ngay tiền mặt 45.</p>
+<details><summary>Đáp án bài 4</summary><div class="sol">
+<p>① Nợ Tiền gửi NH 200 / Có Vốn góp 200<br>
+② Nợ Tài sản cố định (kệ) 25 / Có Tiền mặt 25<br>
+③ Nợ Hàng hóa 60 / Có Phải trả người bán 60<br>
+④ Nợ Phải trả người bán 30 / Có Tiền gửi NH 30<br>
+⑤ Nợ Chi phí thuê cửa hàng 8 / Có Tiền mặt 8<br>
+⑥ Nợ Tiền mặt 45 / Có Doanh thu 45</p>
+<p><b>Lưu ý ④:</b> trả nợ làm khoản phải trả (nguồn vốn) <i>giảm</i> nên ghi Nợ.</p></div></details>
+
+<h3>Bài 5. Số dư tài khoản và lợi nhuận</h3>
+<p>Từ bài 4 (giả sử trước đó tiền mặt = 0), tính: (a) số dư tiền mặt cuối kỳ; (b) số dư tiền gửi ngân hàng; (c) lợi nhuận.</p>
+<details><summary>Đáp án bài 5</summary><div class="sol">
+<p>(a) Tiền mặt: Nợ 45 (⑥); Có 25 + 8 = 33 → dư Nợ <b>12 triệu</b>.<br>
+(b) Tiền gửi: Nợ 200 (①); Có 30 (④) → dư Nợ <b>170 triệu</b>.<br>
+(c) Doanh thu 45 − Chi phí 8 = <b>37 triệu</b>.</p>
+<p><i>(Bài tập đơn giản hóa: bỏ qua giá vốn hàng bán.)</i></p></div></details>
+</section>
+
+<section id="s7">
+<h2><span class="n">7</span>Trắc nghiệm nhanh</h2>
+<p>Chọn đáp án, kết quả hiện ngay. Điểm: <span id="score">0 / 5</span></p>
+<div id="quiz"></div>
+<button class="btn" id="reset">Làm lại</button>
+</section>
+
+</main>
+<footer>Nội dung biên soạn lại cho người mới, tham khảo Giáo trình Nguyên lý kế toán (Đại học Kinh tế – Đại học Đà Nẵng). Mang tính học tập, không thay thế quy định pháp luật hiện hành.</footer>
+
+<script>
+const Q=[
+{q:"Phương trình kế toán đúng là:",o:["Tài sản = Nợ phải trả − Vốn chủ sở hữu","Tài sản = Nợ phải trả + Vốn chủ sở hữu","Vốn chủ sở hữu = Tài sản + Nợ phải trả"],a:1,e:"Tài sản được hình thành từ nợ vay và vốn của chủ."},
+{q:"Khi tài khoản Tiền mặt tăng, ta ghi vào:",o:["Bên Nợ","Bên Có","Cả hai bên"],a:0,e:"Tài sản tăng ghi Nợ, giảm ghi Có."},
+{q:"Mua hàng chưa trả tiền, định khoản đúng là:",o:["Nợ Phải trả người bán / Có Hàng hóa","Nợ Hàng hóa / Có Phải trả người bán","Nợ Hàng hóa / Có Tiền mặt"],a:1,e:"Hàng hóa (tài sản) tăng ghi Nợ; khoản phải trả (nguồn vốn) tăng ghi Có."},
+{q:"Doanh thu 120, chi phí 95 thì lợi nhuận là:",o:["25","215","−25"],a:0,e:"Lợi nhuận = Doanh thu − Chi phí = 120 − 95 = 25."},
+{q:"Khoản nào là tài sản của doanh nghiệp?",o:["Tiền còn nợ nhà cung cấp","Khoản vay ngân hàng","Tiền khách hàng còn nợ doanh nghiệp"],a:2,e:"Khách còn nợ là quyền thu tiền trong tương lai, nên là tài sản."}
+];
+const box=document.getElementById('quiz'),sc=document.getElementById('score');
+let done=0,right=0;
+function build(){
+  box.innerHTML="";done=0;right=0;sc.textContent="0 / "+Q.length;
+  Q.forEach((it,i)=>{
+    const d=document.createElement('div');d.className='q';
+    d.innerHTML='<p>'+(i+1)+'. '+it.q+'</p>';
+    const fb=document.createElement('div');fb.className='fb';fb.textContent=it.e;
+    const bs=it.o.map((t,j)=>{
+      const b=document.createElement('button');b.textContent=t;
+      b.onclick=()=>{
+        bs.forEach(x=>x.disabled=true);
+        bs[it.a].classList.add('ok');
+        if(j===it.a){right++}else{b.classList.add('no')}
+        done++;fb.style.display='block';sc.textContent=right+" / "+Q.length;
       };
-      updateAnamUI('Đã đặt lại trạng thái khởi đầu của Công ty ANAM (TGNH: 8.000 trđ + Văn phòng: 12.000 trđ = Vốn CSH: 20.000 trđ).');
-    }
-
-    // =========================================================================
-    // 5. TAB 3 INTERACTIVE BUILDER: JOURNAL & T-ACCOUNTS
-    // =========================================================================
-    let journalList = [
-      { id: 1, desc: 'Số dư đầu kỳ: Góp vốn ban đầu bằng TGNH', debit: '112', credit: '411', amount: 500000000 }
-    ];
-
-    function initAccountSelects() {
-      const debitSel = document.getElementById('je-debit-acc');
-      const creditSel = document.getElementById('je-credit-acc');
-      const optionsHtml = chartOfAccounts.map(acc => `<option value="${acc.code}">TK ${acc.code} - ${acc.name}</option>`).join('');
-      debitSel.innerHTML = optionsHtml;
-      creditSel.innerHTML = optionsHtml;
-      debitSel.value = '152';
-      creditSel.value = '331';
-    }
-
-    function loadPresetJournal() {
-      const idx = document.getElementById('preset-journal-select').value;
-      if (idx === '') return;
-      const p = presetJournals[parseInt(idx)];
-      document.getElementById('je-desc').value = p.desc;
-      document.getElementById('je-debit-acc').value = p.debit;
-      document.getElementById('je-credit-acc').value = p.credit;
-      document.getElementById('je-amount').value = p.amount;
-      document.getElementById('je-error-msg').classList.add('hidden');
-    }
-
-    function addJournalEntry() {
-      const desc = document.getElementById('je-desc').value.trim() || 'Nghiệp vụ kinh tế phát sinh';
-      const debit = document.getElementById('je-debit-acc').value;
-      const credit = document.getElementById('je-credit-acc').value;
-      const amount = parseFloat(document.getElementById('je-amount').value);
-      const errBox = document.getElementById('je-error-msg');
-
-      if (debit === credit) {
-        errBox.textContent = 'Lỗi nguyên tắc ghi kép: Tài khoản ghi Nợ và Tài khoản ghi Có không được trùng nhau!';
-        errBox.classList.remove('hidden');
-        return;
-      }
-      if (isNaN(amount) || amount <= 0) {
-        errBox.textContent = 'Vui lòng nhập số tiền hợp lệ lớn hơn 0.';
-        errBox.classList.remove('hidden');
-        return;
-      }
-
-      errBox.classList.add('hidden');
-      journalList.push({
-        id: journalList.length + 1,
-        desc,
-        debit,
-        credit,
-        amount
-      });
-      document.getElementById('je-desc').value = '';
-      renderJournalAndTAccounts();
-    }
-
-    function resetJournalBuilder() {
-      journalList = [
-        { id: 1, desc: 'Góp vốn thành lập doanh nghiệp bằng TGNH', debit: '112', credit: '411', amount: 500000000 }
-      ];
-      renderJournalAndTAccounts();
-    }
-
-    function renderJournalAndTAccounts() {
-      // 1. Render Journal List
-      const listEl = document.getElementById('journal-entries-list');
-      let totalDebit = 0;
-      let totalCredit = 0;
-
-      listEl.innerHTML = journalList.map((entry, index) => {
-        totalDebit += entry.amount;
-        totalCredit += entry.amount;
-        return `
-          <div class="p-3 bg-white hover:bg-slate-50">
-            <div class="flex justify-between text-[11px] text-slate-400 mb-1">
-              <span>Bút toán #${index + 1}</span>
-              <span>${entry.desc}</span>
-            </div>
-            <div class="font-mono text-xs space-y-0.5">
-              <div class="flex justify-between text-brand-800 font-semibold">
-                <span>Nợ TK ${entry.debit}</span>
-                <span>${formatNum(entry.amount)}</span>
-              </div>
-              <div class="flex justify-between text-emeraldCustom-700 font-semibold pl-4">
-                <span>Có TK ${entry.credit}</span>
-                <span>${formatNum(entry.amount)}</span>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      document.getElementById('journal-balance-badge').textContent = `Nợ: ${formatNum(totalDebit)} = Có: ${formatNum(totalCredit)}`;
-
-      // 2. Group into T-Accounts
-      const tMap = {};
-      journalList.forEach((entry, idx) => {
-        if (!tMap[entry.debit]) tMap[entry.debit] = { debits: [], credits: [] };
-        if (!tMap[entry.credit]) tMap[entry.credit] = { debits: [], credits: [] };
-        tMap[entry.debit].debits.push({ ref: idx + 1, amount: entry.amount });
-        tMap[entry.credit].credits.push({ ref: idx + 1, amount: entry.amount });
-      });
-
-      const tContainer = document.getElementById('t-accounts-container');
-      tContainer.innerHTML = Object.keys(tMap).sort().map(code => {
-        const accInfo = chartOfAccounts.find(a => a.code === code) || { name: 'Tài khoản', group: 'TS' };
-        const data = tMap[code];
-        const sumD = data.debits.reduce((s, x) => s + x.amount, 0);
-        const sumC = data.credits.reduce((s, x) => s + x.amount, 0);
-        const diff = sumD - sumC;
-
-        let balanceHtml = '';
-        if (accInfo.group === 'DT' || accInfo.group === 'CP') {
-          balanceHtml = `<div class="text-[11px] text-center text-slate-500 italic pt-1">TK tạm thời (Kết chuyển cuối kỳ sang TK 911)</div>`;
-        } else if (diff > 0) {
-          balanceHtml = `<div class="grid grid-cols-2 text-xs font-bold text-brand-800 pt-1.5 border-t border-slate-300 mt-1.5"><div>SDCK: ${formatNum(diff)}</div><div></div></div>`;
-        } else if (diff < 0) {
-          balanceHtml = `<div class="grid grid-cols-2 text-xs font-bold text-emeraldCustom-700 pt-1.5 border-t border-slate-300 mt-1.5"><div></div><div class="pl-2">SDCK: ${formatNum(Math.abs(diff))}</div></div>`;
-        } else {
-          balanceHtml = `<div class="text-[11px] text-center text-slate-500 font-semibold pt-1 border-t border-slate-300 mt-1.5">Số dư cuối kỳ = 0</div>`;
-        }
-
-        return `
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 shadow-2xs">
-            <div class="text-center font-bold text-xs text-slate-900 pb-1.5 t-account-top">
-              TK ${code} - ${accInfo.name}
-            </div>
-            <div class="grid grid-cols-2 text-[11px] font-mono pt-1.5 min-h-[72px]">
-              <div class="pr-2 t-account-divider space-y-1">
-                <div class="text-slate-400 font-sans font-bold">Nợ</div>
-                ${data.debits.map(d => `<div class="flex justify-between"><span>(${d.ref})</span><span>${formatNum(d.amount)}</span></div>`).join('')}
-              </div>
-              <div class="pl-2 space-y-1">
-                <div class="text-slate-400 font-sans font-bold">Có</div>
-                ${data.credits.map(c => `<div class="flex justify-between"><span>(${c.ref})</span><span>${formatNum(c.amount)}</span></div>`).join('')}
-              </div>
-            </div>
-            <div class="grid grid-cols-2 text-[11px] font-mono text-slate-500 pt-1 border-t border-dashed border-slate-300 mt-1">
-              <div class="pr-2">Cộng: ${formatNum(sumD)}</div>
-              <div class="pl-2">Cộng: ${formatNum(sumC)}</div>
-            </div>
-            ${balanceHtml}
-          </div>
-        `;
-      }).join('');
-    }
-
-    // =========================================================================
-    // 6. TAB 5: QUIZ & ESSAY EXERCISES
-    // =========================================================================
-    function switchExerciseMode(mode) {
-      const quizSec = document.getElementById('exercise-quiz-section');
-      const essaySec = document.getElementById('exercise-essay-section');
-      const btnQuiz = document.getElementById('btn-sub-quiz');
-      const btnEssay = document.getElementById('btn-sub-essay');
-
-      if (mode === 'quiz') {
-        quizSec.classList.remove('hidden');
-        essaySec.classList.add('hidden');
-        btnQuiz.className = 'px-4 py-2.5 rounded-xl bg-brand-700 text-white font-semibold text-sm transition shadow-xs';
-        btnEssay.className = 'px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 font-semibold text-sm transition';
-      } else {
-        quizSec.classList.add('hidden');
-        essaySec.classList.remove('hidden');
-        btnEssay.className = 'px-4 py-2.5 rounded-xl bg-brand-700 text-white font-semibold text-sm transition shadow-xs';
-        btnQuiz.className = 'px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 font-semibold text-sm transition';
-      }
-    }
-
-    function renderQuiz() {
-      const container = document.getElementById('quiz-container');
-      container.innerHTML = quizQuestions.map((item, qIndex) => `
-        <div id="quiz-card-${qIndex}" class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-2xs transition">
-          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-3.5 leading-snug">${item.q}</h4>
-          <div class="space-y-2">
-            ${item.options.map((opt, oIndex) => `
-              <label id="q-${qIndex}-opt-${oIndex}" class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition text-xs sm:text-sm">
-                <input type="radio" name="quiz-${qIndex}" value="${oIndex}" class="mt-0.5 accent-brand-700 w-4 h-4 shrink-0" />
-                <span class="text-slate-700">${opt}</span>
-              </label>
-            `).join('')}
-          </div>
-          <div id="quiz-exp-${qIndex}" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
-        </div>
-      `).join('');
-    }
-
-    function submitQuiz() {
-      let score = 0;
-      quizQuestions.forEach((item, qIndex) => {
-        const selected = document.querySelector(`input[name="quiz-${qIndex}"]:checked`);
-        const expBox = document.getElementById(`quiz-exp-${qIndex}`);
-        const card = document.getElementById(`quiz-card-${qIndex}`);
-
-        // Reset option highlights
-        item.options.forEach((_, oIdx) => {
-          const lbl = document.getElementById(`q-${qIndex}-opt-${oIdx}`);
-          lbl.classList.remove('bg-emerald-50', 'border-emerald-400', 'bg-rose-50', 'border-rose-400');
-        });
-
-        const correctLabel = document.getElementById(`q-${qIndex}-opt-${item.correct}`);
-        correctLabel.classList.add('bg-emerald-50', 'border-emerald-400');
-
-        if (selected && parseInt(selected.value) === item.correct) {
-          score++;
-          card.classList.add('border-emerald-300');
-          expBox.className = 'mt-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm leading-relaxed';
-          expBox.innerHTML = `<strong>✓ Chính xác!</strong> ${item.explanation}`;
-        } else {
-          if (selected) {
-            const wrongLabel = document.getElementById(`q-${qIndex}-opt-${selected.value}`);
-            wrongLabel.classList.add('bg-rose-50', 'border-rose-400');
-          }
-          card.classList.add('border-rose-300');
-          expBox.className = 'mt-4 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs sm:text-sm leading-relaxed';
-          expBox.innerHTML = `<strong>✕ Chưa chính xác.</strong> ${item.explanation}`;
-        }
-        expBox.classList.remove('hidden');
-      });
-
-      const banner = document.getElementById('quiz-score-banner');
-      document.getElementById('quiz-score-title').textContent = `Bạn đạt ${score}/${quizQuestions.length} câu đúng (${score * 10}%)`;
-      document.getElementById('quiz-score-desc').textContent = score >= 8
-        ? 'Xuất sắc! Bạn đã nắm vững nền tảng Nguyên lý kế toán cơ bản.'
-        : 'Bạn hãy xem phần giải thích chi tiết bên dưới từng câu để củng cố kiến thức nhé!';
-      banner.classList.remove('hidden');
-      banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-
-    function resetQuiz() {
-      document.getElementById('quiz-score-banner').classList.add('hidden');
-      renderQuiz();
-    }
-
-    function renderEssayExercises() {
-      const container = document.getElementById('essay-container');
-      container.innerHTML = essayExercises.map(ex => `
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-2xs">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-brand-50 text-brand-700">${ex.badge}</span>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 mb-3">${ex.title}</h3>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-xs sm:text-sm text-slate-700 whitespace-pre-line leading-relaxed mb-4">${ex.problem}</div>
-
-          <div class="flex flex-wrap gap-2.5">
-            <button onclick="toggleBox('hint-${ex.id}')" class="px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-semibold text-xs transition">
-              💡 Xem gợi ý
-            </button>
-            <button onclick="toggleBox('sol-${ex.id}')" class="px-4 py-2 rounded-xl bg-emeraldCustom-600 hover:bg-emeraldCustom-700 text-white font-semibold text-xs transition shadow-2xs">
-              ✓ Xem lời giải chi tiết
-            </button>
-          </div>
-
-          <div id="hint-${ex.id}" class="hidden mt-4 p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 text-xs sm:text-sm text-amber-900">
-            <strong>Gợi ý hướng giải:</strong> ${ex.hint}
-          </div>
-
-          <div id="sol-${ex.id}" class="hidden mt-4 pt-4 border-t border-slate-200">
-            <div class="text-xs font-bold uppercase tracking-wider text-emeraldCustom-700 mb-2">Lời giải chi tiết từng bước:</div>
-            ${ex.solution}
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function toggleBox(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.toggle('hidden');
-    }
-
-    // =========================================================================
-    // 7. INITIALIZATION ON PAGE LOAD
-    // =========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
-      renderPrinciples();
-      updateAnamUI();
-      initAccountSelects();
-      renderJournalAndTAccounts();
-      renderQuiz();
-      renderEssayExercises();
+      d.appendChild(b);return b;
     });
-  </script>
+    d.appendChild(fb);box.appendChild(d);
+  });
+}
+document.getElementById('reset').onclick=build;
+build();
+</script>
 </body>
 </html>
