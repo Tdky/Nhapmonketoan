@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kế toán cơ bản cho người mới bắt đầu</title>
+<style>
+:root{color-scheme:light;--bg:#f7f9fc;--card:#fff;--ink:#1e293b;--mute:#64748b;--line:#e2e8f0;--pri:#2563eb;--pri-s:#e8f0fe;--ok:#16a34a;--ok-s:#e7f7ec;--bad:#dc2626;--bad-s:#fdecec;--warn:#fff7e0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:72px;height:100%}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header.hero{background:linear-gradient(135deg,#dbeafe,#f0f9ff);padding:48px 20px 40px;text-align:center;border-bottom:1px solid var(--line)}
+header.hero h1{margin:0 0 8px;font-size:clamp(26px,5vw,40px);line-height:1.25}
+header.hero p{margin:0 auto;max-width:620px;color:var(--mute)}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px 14px;justify-content:center}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:6px 14px;border-radius:99px;font-size:15px}
+nav a:hover{background:var(--pri-s);color:var(--pri)}
+main{max-width:860px;margin:0 auto;padding:24px 16px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin:20px 0;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+h2{margin:0 0 12px;font-size:24px}
+h2 .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pri);color:#fff;font-size:17px;margin-right:10px;vertical-align:2px}
+h3{margin:22px 0 8px;font-size:19px}
+p{margin:8px 0}
+.box{border-radius:12px;padding:14px 16px;margin:14px 0}
+.tip{background:var(--pri-s);border-left:4px solid var(--pri)}
+.ex{background:var(--warn);border-left:4px solid #f59e0b}
+.eq{text-align:center;font-size:clamp(17px,3.6vw,24px);font-weight:700;background:var(--pri-s);color:var(--pri);padding:16px 10px;border-radius:12px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.item b{display:block;color:var(--pri)}
+.item small{color:var(--mute);display:block;line-height:1.5;margin-top:4px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:16px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:var(--pri-s)}
+td.r,th.r{text-align:right}
+.t{display:grid;grid-template-columns:1fr 1fr;max-width:340px;margin:10px auto;text-align:center;border-top:3px solid var(--ink)}
+.t div{padding:8px;font-weight:600}
+.t div:first-child{border-right:3px solid var(--ink)}
+.t small{display:block;font-weight:400;color:var(--mute)}
+details{border:1px solid var(--line);border-radius:12px;margin:12px 0;background:#fff}
+details>summary{cursor:pointer;padding:12px 16px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details>summary::after{content:"Xem lời giải ▾";color:var(--pri);font-weight:500;font-size:14px;white-space:nowrap}
+details[open]>summary::after{content:"Ẩn lời giải ▴"}
+details>.sol{padding:2px 16px 14px;border-top:1px dashed var(--line);background:var(--ok-s);border-radius:0 0 12px 12px}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.q button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;border:1px solid var(--line);background:#fff;border-radius:10px;font:inherit;cursor:pointer}
+.q button:hover:not(:disabled){border-color:var(--pri);background:var(--pri-s)}
+.q button.ok{background:var(--ok-s);border-color:var(--ok)}
+.q button.no{background:var(--bad-s);border-color:var(--bad)}
+.q .fb{display:none;margin-top:6px;font-size:15px;color:var(--mute)}
+#score{font-weight:700;color:var(--pri)}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:10px;padding:10px 18px;font:inherit;cursor:pointer}
+code{background:#eef2f7;padding:1px 6px;border-radius:6px;font-size:.92em}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px 30px}
+@media(max-width:560px){body{font-size:16px}section{padding:18px 14px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>📒 Kế toán cơ bản cho người mới</h1>
+  <p>Hiểu kế toán từ con số 0: khái niệm, phương trình kế toán, tài khoản &amp; ghi kép — kèm ví dụ dễ hiểu và bài tập có lời giải.</p>
+</header>
+<nav>
+  <a href="#s1">1. Kế toán là gì</a><a href="#s2">2. Năm yếu tố</a><a href="#s3">3. Phương trình</a><a href="#s4">4. Tài khoản &amp; ghi kép</a><a href="#s5">5. Quy trình</a><a href="#s6">6. Bài tập</a><a href="#s7">7. Trắc nghiệm</a>
+</nav>
+<main>
+
+<section id="s1">
+<h2><span class="n">1</span>Kế toán là gì?</h2>
+<p><b>Kế toán</b> là công việc <b>thu thập, ghi chép, phân loại, tổng hợp</b> các hoạt động kinh tế của một đơn vị thành <b>thông tin bằng số liệu</b>, giúp những người liên quan ra quyết định.</p>
+<div class="grid">
+  <div class="item"><b>👤 Chủ doanh nghiệp, nhà quản lý</b><small>Xem kinh doanh lời hay lỗ, nên mở rộng hay cắt giảm.</small></div>
+  <div class="item"><b>🏦 Ngân hàng, nhà đầu tư</b><small>Đánh giá khả năng trả nợ, có nên cho vay hoặc góp vốn.</small></div>
+  <div class="item"><b>🏛️ Cơ quan thuế, nhà nước</b><small>Kiểm tra nghĩa vụ thuế, quản lý kinh tế.</small></div>
+  <div class="item"><b>👷 Nhân viên, nhà cung cấp</b><small>Xem doanh nghiệp có ổn định, có khả năng thanh toán không.</small></div>
+</div>
+<h3>Hai loại kế toán chính</h3>
+<ul>
+  <li><b>Kế toán tài chính:</b> lập báo cáo cho <i>bên ngoài</i> (thuế, ngân hàng, nhà đầu tư), tuân theo chuẩn mực và quy định.</li>
+  <li><b>Kế toán quản trị:</b> cung cấp thông tin cho <i>nội bộ</i> (giá thành, ngân sách, phân tích chi phí), linh hoạt theo nhu cầu quản lý.</li>
+</ul>
+<div class="box tip"><b>💡 Hai nguyên tắc nền tảng</b><br>
+<b>Hoạt động liên tục:</b> giả định doanh nghiệp sẽ còn hoạt động lâu dài.<br>
+<b>Giá gốc:</b> tài sản ghi theo số tiền thực tế bỏ ra khi mua, không theo giá thị trường biến động.<br>
+<b>Phù hợp:</b> doanh thu và chi phí tạo ra doanh thu đó phải ghi vào cùng kỳ.</div>
+</section>
+
+<section id="s2">
+<h2><span class="n">2</span>Năm yếu tố của đối tượng kế toán</h2>
+<p>Mọi số liệu kế toán đều quy về 5 nhóm sau. Hãy học thuộc, vì phần sau đều dùng đến.</p>
+<div class="grid">
+  <div class="item"><b>Tài sản</b>Những gì doanh nghiệp <u>sở hữu hoặc kiểm soát</u>, có giá trị và mang lại lợi ích trong tương lai.<small>VD: tiền mặt, hàng tồn kho, máy móc, nhà xưởng, tiền khách còn nợ.</small></div>
+  <div class="item"><b>Nợ phải trả</b>Nghĩa vụ phải trả cho <u>bên ngoài</u>.<small>VD: vay ngân hàng, tiền còn nợ nhà cung cấp, lương chưa trả, thuế phải nộp.</small></div>
+  <div class="item"><b>Vốn chủ sở hữu</b>Phần của <u>chủ sở hữu</u> trong tài sản, bằng tài sản trừ nợ.<small>VD: vốn góp, lợi nhuận giữ lại.</small></div>
+  <div class="item"><b>Doanh thu</b>Lợi ích kinh tế thu được từ bán hàng, cung cấp dịch vụ.<small>VD: tiền bán 100 sản phẩm, phí dịch vụ.</small></div>
+  <div class="item"><b>Chi phí</b>Phần giá trị đã bỏ ra để tạo doanh thu.<small>VD: giá vốn hàng bán, lương nhân viên, tiền điện, tiền thuê nhà.</small></div>
+</div>
+<div class="eq">Lợi nhuận = Doanh thu − Chi phí</div>
+<div class="box ex"><b>📌 Ví dụ:</b> Cửa hàng của An tháng này bán được 80 triệu, chi phí (hàng bán, lương, điện, thuê mặt bằng) là 62 triệu. Lợi nhuận = 80 − 62 = <b>18 triệu</b>.</div>
+</section>
+
+<section id="s3">
+<h2><span class="n">3</span>Phương trình kế toán</h2>
+<div class="eq">Tài sản = Nợ phải trả + Vốn chủ sở hữu</div>
+<p>Ý nghĩa: mọi tài sản đều được hình thành từ <b>vay mượn bên ngoài</b> (nợ) hoặc <b>tiền của chủ</b> (vốn). Vế trái luôn bằng vế phải, dù phát sinh bất kỳ nghiệp vụ nào.</p>
+<h3>Ví dụ: tiệm trà sữa của Lan</h3>
+<div class="scroll"><table>
+<tr><th>Nghiệp vụ</th><th>Tài sản</th><th>Nợ phải trả</th><th>Vốn CSH</th></tr>
+<tr><td>Ban đầu: Lan góp 100 triệu tiền mặt</td><td class="r">+100</td><td class="r">0</td><td class="r">+100</td></tr>
+<tr><td>Vay ngân hàng 50 triệu (nhận tiền mặt)</td><td class="r">+50</td><td class="r">+50</td><td class="r">0</td></tr>
+<tr><td>Mua nguyên liệu 20 triệu bằng tiền mặt</td><td class="r">+20 −20</td><td class="r">0</td><td class="r">0</td></tr>
+<tr><td>Mua thiết bị 30 triệu, chưa trả tiền</td><td class="r">+30</td><td class="r">+30</td><td class="r">0</td></tr>
+<tr><th>Cộng</th><th class="r">180</th><th class="r">80</th><th class="r">100</th></tr>
+</table></div>
+<p>Kiểm tra: 180 = 80 + 100 ✔️</p>
+<h3>4 dạng nghiệp vụ ảnh hưởng tới phương trình</h3>
+<div class="grid">
+  <div class="item"><b>Dạng 1</b>Tài sản ↑, Nguồn vốn ↑<small>Vay tiền, nhận góp vốn.</small></div>
+  <div class="item"><b>Dạng 2</b>Tài sản ↓, Nguồn vốn ↓<small>Trả nợ bằng tiền.</small></div>
+  <div class="item"><b>Dạng 3</b>Tài sản này ↑, tài sản kia ↓<small>Rút tiền mua hàng.</small></div>
+  <div class="item"><b>Dạng 4</b>Nguồn vốn này ↑, nguồn vốn kia ↓<small>Vay mới để trả nợ cũ.</small></div>
+</div>
+</section>
+
+<section id="s4">
+<h2><span class="n">4</span>Tài khoản và ghi kép</h2>
+<p><b>Tài khoản</b> là “trang sổ” riêng cho từng đối tượng (tiền mặt, phải trả người bán…). Hình dạng đơn giản là chữ T: bên trái là <b>Nợ</b>, bên phải là <b>Có</b>.</p>
+<div class="t"><div>NỢ<small>bên trái</small></div><div>CÓ<small>bên phải</small></div></div>
+<p>⚠️ “Nợ” và “Có” chỉ là <b>vị trí trái và phải</b>, không có nghĩa là đang nợ hay đang có tiền.</p>
+<h3>Quy tắc tăng giảm</h3>
+<div class="scroll"><table>
+<tr><th>Loại tài khoản</th><th>Tăng ghi</th><th>Giảm ghi</th></tr>
+<tr><td>Tài sản, Chi phí</td><td><b>Nợ</b></td><td><b>Có</b></td></tr>
+<tr><td>Nợ phải trả, Vốn chủ sở hữu, Doanh thu</td><td><b>Có</b></td><td><b>Nợ</b></td></tr>
+</table></div>
+<div class="box tip"><b>💡 Mẹo nhớ:</b> “Tài sản và Chi phí” đứng cùng phía với <b>Nợ</b>. Còn lại đứng với <b>Có</b>.</div>
+<h3>Ghi kép</h3>
+<p>Mỗi nghiệp vụ được ghi <b>ít nhất vào hai tài khoản</b>: ghi Nợ tài khoản này và ghi Có tài khoản kia, với <b>tổng số tiền Nợ = tổng số tiền Có</b>. Việc xác định “Nợ TK nào / Có TK nào / bao nhiêu tiền” gọi là <b>định khoản</b>.</p>
+<h3>Quy trình 3 bước định khoản</h3>
+<ol><li>Nghiệp vụ liên quan những tài khoản nào? Thuộc loại nào?</li><li>Mỗi tài khoản tăng hay giảm?</li><li>Áp quy tắc để chọn bên Nợ hay Có, rồi kiểm tra Nợ = Có.</li></ol>
+<h3>Ví dụ có lời giải</h3>
+<div class="scroll"><table>
+<tr><th>Nghiệp vụ</th><th>Phân tích</th><th>Định khoản</th></tr>
+<tr><td>① Chủ góp vốn 100 triệu bằng tiền mặt</td><td>Tiền mặt (TS) ↑; Vốn góp (VCSH) ↑</td><td>Nợ Tiền mặt 100<br>&nbsp;&nbsp;Có Vốn góp 100</td></tr>
+<tr><td>② Mua hàng 30 triệu, trả bằng tiền gửi ngân hàng</td><td>Hàng hóa (TS) ↑; Tiền gửi (TS) ↓</td><td>Nợ Hàng hóa 30<br>&nbsp;&nbsp;Có Tiền gửi NH 30</td></tr>
+<tr><td>③ Mua hàng 20 triệu, chưa trả tiền</td><td>Hàng hóa (TS) ↑; Phải trả người bán (Nợ) ↑</td><td>Nợ Hàng hóa 20<br>&nbsp;&nbsp;Có Phải trả người bán 20</td></tr>
+<tr><td>④ Bán hàng thu tiền mặt 50 triệu</td><td>Tiền mặt (TS) ↑; Doanh thu ↑</td><td>Nợ Tiền mặt 50<br>&nbsp;&nbsp;Có Doanh thu 50</td></tr>
+<tr><td>⑤ Trả lương nhân viên 10 triệu bằng tiền mặt</td><td>Chi phí lương ↑; Tiền mặt (TS) ↓</td><td>Nợ Chi phí lương 10<br>&nbsp;&nbsp;Có Tiền mặt 10</td></tr>
+</table></div>
+<p>Số dư tiền mặt sau ①, ④, ⑤: 100 + 50 − 10 = <b>140 triệu</b>.</p>
+</section>
+
+<section id="s5">
+<h2><span class="n">5</span>Quy trình kế toán</h2>
+<div class="grid">
+  <div class="item"><b>① Chứng từ</b><small>Hóa đơn, phiếu thu, phiếu chi chứng minh nghiệp vụ đã xảy ra.</small></div>
+  <div class="item"><b>② Ghi sổ</b><small>Định khoản và ghi vào sổ nhật ký, sổ cái.</small></div>
+  <div class="item"><b>③ Cộng sổ</b><small>Tính tổng phát sinh và số dư từng tài khoản cuối kỳ.</small></div>
+  <div class="item"><b>④ Báo cáo</b><small>Lập báo cáo tài chính: bảng cân đối kế toán, báo cáo kết quả kinh doanh.</small></div>
+</div>
+<div class="box tip"><b>Công thức số dư tài khoản:</b><br>Số dư cuối kỳ = Số dư đầu kỳ + Phát sinh tăng − Phát sinh giảm</div>
+</section>
+
+<section id="s6">
+<h2><span class="n">6</span>Bài tập có lời giải</h2>
+<p>Hãy tự làm trước, rồi bấm vào từng bài để đối chiếu.</p>
+
+<h3>Bài 1. Phân loại (đơn vị: triệu đồng)</h3>
+<p>Phân loại các khoản sau vào Tài sản, Nợ phải trả hay Vốn chủ sở hữu, rồi kiểm tra phương trình kế toán: tiền mặt 50; vay ngân hàng 80; hàng tồn kho 120; vốn góp của chủ 200; phải trả người bán 30; máy móc thiết bị 140.</p>
+<details><summary>Đáp án bài 1</summary><div class="sol">
+<p><b>Tài sản:</b> tiền mặt 50, hàng tồn kho 120, máy móc 140 → tổng <b>310</b>.<br>
+<b>Nợ phải trả:</b> vay ngân hàng 80, phải trả người bán 30 → tổng <b>110</b>.<br>
+<b>Vốn chủ sở hữu:</b> vốn góp 200.</p>
+<p>Kiểm tra: 310 = 110 + 200 ✔️</p></div></details>
+
+<h3>Bài 2. Tìm số còn thiếu</h3>
+<p>Cuối năm, công ty có tài sản 500 triệu, nợ phải trả 180 triệu. Vốn chủ sở hữu là bao nhiêu? Nếu đầu năm vốn chủ sở hữu là 270 triệu và chủ không góp thêm hay rút vốn, lợi nhuận năm là bao nhiêu?</p>
+<details><summary>Đáp án bài 2</summary><div class="sol">
+<p>Vốn chủ sở hữu = 500 − 180 = <b>320 triệu</b>.<br>
+Vốn tăng thêm = 320 − 270 = <b>50 triệu</b>, đây chính là lợi nhuận năm (vì không có góp hay rút vốn).</p></div></details>
+
+<h3>Bài 3. Ảnh hưởng của nghiệp vụ</h3>
+<p>Nghiệp vụ nào sau đây thuộc dạng nào trong 4 dạng ở mục 3?<br>
+a) Rút tiền gửi ngân hàng về nhập quỹ tiền mặt 20 triệu.<br>
+b) Vay ngân hàng 100 triệu, nhận bằng tiền gửi.<br>
+c) Dùng tiền mặt trả nợ nhà cung cấp 15 triệu.<br>
+d) Vay ngân hàng 40 triệu để trả thẳng cho nhà cung cấp.</p>
+<details><summary>Đáp án bài 3</summary><div class="sol">
+<p>a) <b>Dạng 3</b>: tiền gửi ↓, tiền mặt ↑ (tổng tài sản không đổi).<br>
+b) <b>Dạng 1</b>: tiền gửi ↑ và vay ngân hàng ↑.<br>
+c) <b>Dạng 2</b>: tiền mặt ↓ và phải trả người bán ↓.<br>
+d) <b>Dạng 4</b>: vay ngân hàng ↑, phải trả người bán ↓ (tổng nguồn vốn không đổi).</p></div></details>
+
+<h3>Bài 4. Định khoản</h3>
+<p>Định khoản các nghiệp vụ của cửa hàng văn phòng phẩm (triệu đồng):<br>
+① Chủ đầu tư góp vốn bằng tiền gửi ngân hàng 200.<br>
+② Mua kệ trưng bày 25, thanh toán bằng tiền mặt.<br>
+③ Nhập hàng 60, chưa trả tiền nhà cung cấp.<br>
+④ Trả trước một nửa nợ ở nghiệp vụ ③ bằng tiền gửi ngân hàng.<br>
+⑤ Trả tiền thuê cửa hàng tháng này 8 bằng tiền mặt.<br>
+⑥ Bán hàng thu ngay tiền mặt 45.</p>
+<details><summary>Đáp án bài 4</summary><div class="sol">
+<p>① Nợ Tiền gửi NH 200 / Có Vốn góp 200<br>
+② Nợ Tài sản cố định (kệ) 25 / Có Tiền mặt 25<br>
+③ Nợ Hàng hóa 60 / Có Phải trả người bán 60<br>
+④ Nợ Phải trả người bán 30 / Có Tiền gửi NH 30<br>
+⑤ Nợ Chi phí thuê cửa hàng 8 / Có Tiền mặt 8<br>
+⑥ Nợ Tiền mặt 45 / Có Doanh thu 45</p>
+<p><b>Lưu ý ④:</b> trả nợ làm khoản phải trả (nguồn vốn) <i>giảm</i> nên ghi Nợ.</p></div></details>
+
+<h3>Bài 5. Số dư tài khoản và lợi nhuận</h3>
+<p>Từ bài 4 (giả sử trước đó tiền mặt = 0), tính: (a) số dư tiền mặt cuối kỳ; (b) số dư tiền gửi ngân hàng; (c) lợi nhuận.</p>
+<details><summary>Đáp án bài 5</summary><div class="sol">
+<p>(a) Tiền mặt: Nợ 45 (⑥); Có 25 + 8 = 33 → dư Nợ <b>12 triệu</b>.<br>
+(b) Tiền gửi: Nợ 200 (①); Có 30 (④) → dư Nợ <b>170 triệu</b>.<br>
+(c) Doanh thu 45 − Chi phí 8 = <b>37 triệu</b>.</p>
+<p><i>(Bài tập đơn giản hóa: bỏ qua giá vốn hàng bán.)</i></p></div></details>
+</section>
+
+<section id="s7">
+<h2><span class="n">7</span>Trắc nghiệm nhanh</h2>
+<p>Chọn đáp án, kết quả hiện ngay. Điểm: <span id="score">0 / 5</span></p>
+<div id="quiz"></div>
+<button class="btn" id="reset">Làm lại</button>
+</section>
+
+</main>
+<footer>Nội dung biên soạn lại cho người mới, tham khảo Giáo trình Nguyên lý kế toán (Đại học Kinh tế – Đại học Đà Nẵng). Mang tính học tập, không thay thế quy định pháp luật hiện hành.</footer>
+
+<script>
+const Q=[
+{q:"Phương trình kế toán đúng là:",o:["Tài sản = Nợ phải trả − Vốn chủ sở hữu","Tài sản = Nợ phải trả + Vốn chủ sở hữu","Vốn chủ sở hữu = Tài sản + Nợ phải trả"],a:1,e:"Tài sản được hình thành từ nợ vay và vốn của chủ."},
+{q:"Khi tài khoản Tiền mặt tăng, ta ghi vào:",o:["Bên Nợ","Bên Có","Cả hai bên"],a:0,e:"Tài sản tăng ghi Nợ, giảm ghi Có."},
+{q:"Mua hàng chưa trả tiền, định khoản đúng là:",o:["Nợ Phải trả người bán / Có Hàng hóa","Nợ Hàng hóa / Có Phải trả người bán","Nợ Hàng hóa / Có Tiền mặt"],a:1,e:"Hàng hóa (tài sản) tăng ghi Nợ; khoản phải trả (nguồn vốn) tăng ghi Có."},
+{q:"Doanh thu 120, chi phí 95 thì lợi nhuận là:",o:["25","215","−25"],a:0,e:"Lợi nhuận = Doanh thu − Chi phí = 120 − 95 = 25."},
+{q:"Khoản nào là tài sản của doanh nghiệp?",o:["Tiền còn nợ nhà cung cấp","Khoản vay ngân hàng","Tiền khách hàng còn nợ doanh nghiệp"],a:2,e:"Khách còn nợ là quyền thu tiền trong tương lai, nên là tài sản."}
+];
+const box=document.getElementById('quiz'),sc=document.getElementById('score');
+let done=0,right=0;
+function build(){
+  box.innerHTML="";done=0;right=0;sc.textContent="0 / "+Q.length;
+  Q.forEach((it,i)=>{
+    const d=document.createElement('div');d.className='q';
+    d.innerHTML='<p>'+(i+1)+'. '+it.q+'</p>';
+    const fb=document.createElement('div');fb.className='fb';fb.textContent=it.e;
+    const bs=it.o.map((t,j)=>{
+      const b=document.createElement('button');b.textContent=t;
+      b.onclick=()=>{
+        bs.forEach(x=>x.disabled=true);
+        bs[it.a].classList.add('ok');
+        if(j===it.a){right++}else{b.classList.add('no')}
+        done++;fb.style.display='block';sc.textContent=right+" / "+Q.length;
+      };
+      d.appendChild(b);return b;
+    });
+    d.appendChild(fb);box.appendChild(d);
+  });
+}
+document.getElementById('reset').onclick=build;
+build();
+</script>
+</body>
+</html>
